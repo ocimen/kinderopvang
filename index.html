@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinderopvangtoeslag calculator 2026</title>
+<style>
+  :root {
+    --bg: #f2f4fa;
+    --card: #ffffff;
+    --ink: #131a2e;
+    --muted: #6a7286;
+    --line: #e4e8f2;
+    --accent: #2f4bd8;
+    --accent-soft: #e8ecff;
+    --good: #0f9d63;
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 420px at 15% -10%, #dfe6ff 0%, rgba(223, 230, 255, 0) 60%),
+      radial-gradient(700px 380px at 100% 0%, #e6f7f0 0%, rgba(230, 247, 240, 0) 55%),
+      var(--bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+  }
+
+  header { margin-bottom: 28px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+
+  .lede {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 60ch;
+    line-height: 1.55;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(23, 33, 74, .06), 0 2px 6px rgba(23, 33, 74, .04);
+    padding: 26px;
+  }
+
+  .card h2 {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 20px;
+  }
+
+  /* ---------- fields ---------- */
+
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+  }
+
+  label, .label {
+    font-size: 14px;
+    font-weight: 550;
+  }
+
+  .hint {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .input {
+    display: flex;
+    align-items: center;
+    background: #fbfcff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+
+  .input:focus-within {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(47, 75, 216, .12);
+  }
+
+  .input .prefix {
+    padding: 0 0 0 14px;
+    color: var(--muted);
+    font-size: 15px;
+    user-select: none;
+  }
+
+  .input .suffix {
+    padding: 0 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .input input,
+  .input select {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    padding: 12px 14px;
+    border-radius: 12px;
+    outline: none;
+    min-width: 0;
+  }
+
+  .input .prefix + input { padding-left: 8px; }
+
+  .input select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 38px;
+  }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 1.8px solid var(--muted);
+    border-bottom: 1.8px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .grid-2 .field { margin-bottom: 0; }
+
+  .segmented {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: #eef1f9;
+    border-radius: 10px;
+  }
+
+  .segmented button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .15s, color .15s, box-shadow .15s;
+  }
+
+  .segmented button.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(23, 33, 74, .12);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 22px 0;
+  }
+
+  /* ---------- results ---------- */
+
+  .result-card {
+    background: linear-gradient(165deg, #ffffff 0%, #f9faff 100%);
+    position: sticky;
+    top: 24px;
+  }
+
+  .result-main {
+    padding-bottom: 4px;
+  }
+
+  .result-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .result-value {
+    font-size: clamp(38px, 5vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .result-sub {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .bar {
+    display: flex;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #e9edf7;
+    margin: 22px 0 10px;
+  }
+
+  .bar .paid { background: var(--accent); transition: width .25s ease; }
+  .bar .own  { background: #c9d2ea; transition: width .25s ease; }
+
+  .legend {
+    display: flex;
+    gap: 18px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    display: inline-block;
+  }
+  .dot.paid { background: var(--accent); }
+  .dot.own  { background: #c9d2ea; }
+
+  .rows { margin-top: 18px; }
+
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+  }
+
+  .row .k { color: var(--muted); }
+  .row .v { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .row.total .v { font-size: 16px; }
+
+  .warnings { margin-top: 16px; display: grid; gap: 8px; }
+
+  .warn {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #8a5a00;
+    background: #fff7e6;
+    border: 1px solid #ffe3ae;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .note {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #4b5578;
+    background: #f3f6ff;
+    border: 1px solid #e3e9ff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 16px;
+  }
+
+  .note.warn {
+    color: #8a5a00;
+    background: #fff7e6;
+    border-color: #ffe3ae;
+  }
+
+  details {
+    margin-top: 4px;
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 14px 0 2px;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "+";
+    display: inline-block;
+    width: 14px;
+    color: var(--muted);
+  }
+  details[open] summary::before { content: "–"; }
+
+  .calc-list {
+    list-style: none;
+    margin: 10px 0 2px;
+    padding: 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .calc-list li { display: flex; justify-content: space-between; gap: 14px; }
+  .calc-list li span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* ---------- net table ---------- */
+
+  .net-card { margin-top: 22px; }
+
+  .table-wrap { overflow-x: auto; }
+
+  .net-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .net-table th,
+  .net-table td {
+    text-align: right;
+    padding: 11px 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .net-table th {
+    font-size: 11.5px;
+    font-weight: 650;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0;
+    padding-bottom: 8px;
+  }
+
+  .net-table th:first-child,
+  .net-table td:first-child {
+    text-align: left;
+    padding-right: 20px;
+    white-space: normal;
+  }
+
+  .net-table th:not(:first-child),
+  .net-table td:not(:first-child) { padding-left: 16px; }
+
+  .net-table td { border-top: 1px solid var(--line); }
+  .net-table tbody tr:first-child td { border-top: 0; }
+  .net-table td:first-child { color: var(--muted); }
+
+  .net-table tr.final td {
+    border-top: 1.5px solid #cfd6e8;
+    padding-top: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .net-table tr.final td:first-child { color: var(--ink); }
+  .net-table tr.final td:last-child { color: var(--accent); font-size: 17px; }
+
+  .net-note {
+    margin: 16px 0 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 88ch;
+  }
+
+  .table-intro {
+    margin: -6px 0 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 80ch;
+  }
+
+  .scenario-table tr.current td { background: #f5f7ff; }
+  .scenario-table tr.current td:first-child { color: var(--ink); }
+  .scenario-table td b { font-weight: 650; }
+
+  .chip {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10.5px;
+    font-weight: 650;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    vertical-align: 1px;
+  }
+
+  /* ---------- papadag ---------- */
+
+  .papa-panel {
+    border: 1px solid var(--line);
+    background: #fbfcff;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+
+  .papa-copy h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .papa-copy p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 72ch;
+  }
+
+  .papa-controls {
+    display: grid;
+    grid-template-columns: 1.1fr .7fr .7fr;
+    gap: 14px;
+    align-items: end;
+    margin-top: 16px;
+  }
+
+  .papa-controls .field { margin: 0; }
+
+  .papa-controls .label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 550;
+  }
+
+  .papa-summary {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .papa-summary strong { font-weight: 650; color: var(--accent); }
+
+  .scenario-table tr.papa-row td { background: #f2faf6; }
+  .scenario-table tr.papa-row td:first-child { color: var(--ink); }
+
+  @media (max-width: 640px) {
+    .papa-controls { grid-template-columns: 1fr 1fr; }
+    .papa-controls .field:first-child { grid-column: 1 / -1; }
+  }
+
+  footer {
+    margin-top: 26px;
+    font-size: 12.5px;
+    color: #8a90a2;
+    line-height: 1.6;
+    max-width: 78ch;
+  }
+
+  footer strong { color: #5d6478; }
+
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; }
+    .result-card { position: static; }
+    .wrap { padding-top: 32px; }
+  }
+
+  /* smalle schermen: tabellen worden een lijst per regel */
+  @media (max-width: 820px) {
+    .net-table thead { display: none; }
+    .net-table,
+    .net-table tbody { display: block; }
+
+    .net-table tr {
+      display: block;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .net-table tbody tr:first-child { border-top: 0; }
+
+    .net-table td,
+    .net-table td:not(:first-child) {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border: 0;
+      padding: 2px 0;
+      font-size: 13.5px;
+      white-space: normal;
+    }
+
+    .net-table td:first-child {
+      display: block;
+      padding-bottom: 5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .net-table td::before {
+      content: attr(data-label);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .net-table td:empty { display: none; }
+
+    .net-table tr.final { padding-top: 14px; border-top: 1.5px solid #cfd6e8; }
+    .net-table tr.final td { font-size: 14px; padding-top: 2px; border-top: 0; }
+    .net-table tr.final td:first-child { font-size: 15px; }
+    .net-table tr.final td:last-child { font-size: 16px; }
+  }
+
+  @media (max-width: 420px) {
+    .card { padding: 20px; }
+    .grid-2 { grid-template-columns: 1fr; gap: 0; }
+    .grid-2 .field { margin-bottom: 18px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Rekenhulp · 2026</div>
+      <h1>Kinderopvangtoeslag berekenen</h1>
+      <p class="lede">
+        Vul de inkomens, werkuren, het aantal opvanguren en het uurtarief in. Je ziet direct wat je per
+        maand aan kinderopvang betaalt, welk deel de overheid vergoedt en wat je netto overhoudt.
+      </p>
+    </header>
+
+    <div class="app">
+      <!-- ---------------- input ---------------- -->
+      <section class="card">
+        <h2>Jullie situatie</h2>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Inkomen vader</span>
+            <div class="segmented" id="period-toggle">
+              <button type="button" data-period="maand">per maand</button>
+              <button type="button" class="active" data-period="jaar">per jaar</button>
+            </div>
+          </div>
+          <div class="input">
+            <span class="prefix">€</span>
+            <input id="income-dad" type="text" inputmode="decimal" placeholder="42.000" value="42.000" autocomplete="off">
+            <span class="suffix" id="period-1">bruto p/j</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Inkomen moeder</span>
+            <span class="hint" id="period-2">bruto per jaar</span>
+          </div>
+          <div class="input">
+            <span class="prefix">€</span>
+            <input id="income-mom" type="text" inputmode="decimal" placeholder="30.000" value="30.000" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <div class="label-row">
+              <label for="work-dad">Werkuren vader</label>
+              <span class="hint" id="work-dad-month">—</span>
+            </div>
+            <div class="input">
+              <input id="work-dad" type="text" inputmode="decimal" placeholder="40" value="40" autocomplete="off">
+              <span class="suffix">uur p/w</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="work-mom">Werkuren moeder</label>
+              <span class="hint" id="work-mom-month">—</span>
+            </div>
+            <div class="input">
+              <input id="work-mom" type="text" inputmode="decimal" placeholder="36" value="36" autocomplete="off">
+              <span class="suffix">uur p/w</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="note" id="work-note"></div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Soort opvang</span>
+            <span class="hint" id="max-rate-hint">max. € 11,23 per uur</span>
+          </div>
+          <div class="input select-wrap">
+            <select id="care-type">
+              <option value="dagopvang">Dagopvang (kinderdagverblijf)</option>
+              <option value="bso">Buitenschoolse opvang (BSO)</option>
+              <option value="gastouder">Gastouderopvang</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <div class="label-row">
+              <label for="hours">Uren per maand</label>
+            </div>
+            <div class="input">
+              <input id="hours" type="text" inputmode="decimal" placeholder="95,33" value="95,33" autocomplete="off">
+              <span class="suffix">uur</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="rate">Uurtarief</label>
+            </div>
+            <div class="input">
+              <span class="prefix">€</span>
+              <input id="rate" type="text" inputmode="decimal" placeholder="12,91" value="12,91" autocomplete="off">
+              <span class="suffix">p/u</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row" style="border-top:0;padding-top:0">
+          <span class="k">Gezamenlijk toetsingsinkomen per jaar</span>
+          <span class="v" id="year-income">—</span>
+        </div>
+        <div class="row" style="padding-top:0">
+          <span class="k">Vergoedingspercentage</span>
+          <span class="v" id="pct">—</span>
+        </div>
+      </section>
+
+      <!-- ---------------- result ---------------- -->
+      <section class="card result-card">
+        <h2>Uitkomst per maand</h2>
+
+        <div class="result-main">
+          <div class="result-label">Kinderopvangtoeslag</div>
+          <div class="result-value" id="toeslag">€ 0,00</div>
+          <div class="result-sub" id="toeslag-year">— per jaar</div>
+        </div>
+
+        <div class="bar">
+          <div class="paid" id="bar-paid" style="width:0%"></div>
+          <div class="own" id="bar-own" style="width:100%"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot paid"></i>Toeslag</span>
+          <span><i class="dot own"></i>Eigen bijdrage</span>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <span class="k">Totale opvangkosten</span>
+            <span class="v" id="total-cost">€ 0,00</span>
+          </div>
+          <div class="row total">
+            <span class="k">Eigen bijdrage</span>
+            <span class="v" id="own-cost">€ 0,00</span>
+          </div>
+        </div>
+
+        <div class="warnings" id="warnings"></div>
+
+        <details>
+          <summary>Berekening</summary>
+          <ul class="calc-list">
+            <li><span>Uren die meetellen (max. 230)</span><span id="c-hours">—</span></li>
+            <li><span>Uurtarief dat meetelt</span><span id="c-rate">—</span></li>
+            <li><span>Grondslag (uren × tarief)</span><span id="c-base">—</span></li>
+            <li><span>Toeslag (grondslag × percentage)</span><span id="c-toeslag">—</span></li>
+            <li><span>Kosten boven het maximumtarief</span><span id="c-excess">—</span></li>
+          </ul>
+        </details>
+      </section>
+    </div>
+
+    <section class="card net-card">
+      <h2>Netto overzicht per maand</h2>
+      <div class="table-wrap">
+        <table class="net-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Vader</th>
+              <th>Moeder</th>
+              <th>Totaal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bruto salaris</td>
+              <td data-label="Vader" id="gross-dad">—</td>
+              <td data-label="Moeder" id="gross-mom">—</td>
+              <td data-label="Totaal" id="gross-total">—</td>
+            </tr>
+            <tr>
+              <td>Netto salaris</td>
+              <td data-label="Vader" id="net-dad">—</td>
+              <td data-label="Moeder" id="net-mom">—</td>
+              <td data-label="Totaal" id="net-total">—</td>
+            </tr>
+            <tr>
+              <td>Totale opvangkosten</td>
+              <td></td>
+              <td></td>
+              <td data-label="Totaal" id="net-costs">—</td>
+            </tr>
+            <tr>
+              <td>Kinderopvangtoeslag</td>
+              <td></td>
+              <td></td>
+              <td data-label="Totaal" id="net-toeslag">—</td>
+            </tr>
+            <tr>
+              <td>Netto te betalen opvang</td>
+              <td></td>
+              <td></td>
+              <td data-label="Totaal" id="net-pay">—</td>
+            </tr>
+            <tr class="final">
+              <td>Netto over</td>
+              <td></td>
+              <td></td>
+              <td data-label="Totaal" id="net-over">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="net-note">
+        Netto salaris is een schatting op basis van de loonheffing en de algemene en arbeidskorting van 2026,
+        gerekend met 12 maandsalarissen en exclusief vakantiegeld, pensioenpremie, IACK en overige inhoudingen
+        van je werkgever. De toeslag is al verwerkt in de netto te betalen opvang.
+        Netto over = totaal netto salaris − netto te betalen opvang.
+      </p>
+    </section>
+
+    <section class="card net-card">
+      <h2>Wat als je minder gaat werken?</h2>
+      <p class="table-intro">
+        Vergelijk je huidige situatie met minder werkuren. Bij de alternatieven rekenen we het salaris naar
+        rato om; bij de papadag gebruiken we het doorbetaalde percentage. De opvanguren en het uurtarief
+        blijven in elke situatie gelijk.
+      </p>
+
+      <div class="papa-panel">
+        <div class="papa-copy">
+          <h3>Papadag</h3>
+          <p>
+            Eén dag per week minder werken. Alleen de papadag zelf wordt voor het opgegeven percentage
+            doorbetaald; de overige dagen behoud je je volledige salaris. De werkuren dalen met een
+            vijfde per dag.
+          </p>
+        </div>
+
+        <div class="papa-controls">
+          <div class="field">
+            <span class="label">Wie neemt de papadag?</span>
+            <div class="segmented" id="papa-parent">
+              <button type="button" class="active" data-parent="dad">Vader</button>
+              <button type="button" data-parent="mom">Moeder</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="papa-days">Dagen per week</label>
+            <div class="input">
+              <input id="papa-days" type="text" inputmode="decimal" value="1" autocomplete="off">
+              <span class="suffix">dag</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="papa-pct">Doorbetaald</label>
+            <div class="input">
+              <input id="papa-pct" type="text" inputmode="decimal" value="70" autocomplete="off">
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="papa-summary" id="papa-summary"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="net-table scenario-table">
+          <thead>
+            <tr>
+              <th>Situatie</th>
+              <th>Netto salaris</th>
+              <th>Opvangkosten</th>
+              <th>Toeslag</th>
+              <th>Netto te betalen opvang</th>
+              <th>Netto over</th>
+            </tr>
+          </thead>
+          <tbody id="scenario-body"></tbody>
+        </table>
+      </div>
+      <p class="net-note">
+        Netto salaris is het netto-inkomen van jullie samen. Netto over = netto salaris − netto te betalen
+        opvang. De berekening gaat uit van dezelfde opvanguren en hetzelfde tarief in elke situatie.
+      </p>
+    </section>
+
+    <footer>
+      <strong>Let op:</strong> dit is een indicatie op basis van de regels en bedragen voor 2026, voor één kind
+      (het eerste kind). Sinds 2023 bepalen de werkuren niet meer de hoogte van de toeslag; het aantal
+      gewerkte maanden telt wel mee (max. 230 uur per gewerkte maand). Er is geen rekening gehouden met
+      co-ouderschap of andere toeslagen. We rekenen met 12 × het bruto maandsalaris; vakantiegeld en een
+      dertiende maand tellen in werkelijkheid mee in het toetsingsinkomen en kunnen het bedrag beïnvloeden.
+      Aan deze berekening kun je geen rechten ontlenen.
+    </footer>
+  </div>
+
+<script>
+  // ---------------- 2026 parameters ----------------
+  const MAX_HOURS_PER_MONTH = 230;
+
+  const MAX_RATE = {
+    dagopvang: 11.23,
+    bso: 9.98,
+    gastouder: 8.49
+  };
+
+  // Bovengrens van de inkomensschijf (toetsingsinkomen per jaar) -> vergoedingspercentage
+  // eerste kind, kinderopvangtoeslagtabel 2026
+  const BRACKETS = [
+    [24149, 0.960], [25756, 0.960], [27363, 0.960], [28973, 0.960], [30579, 0.960],
+    [32189, 0.960], [33795, 0.960], [35400, 0.960], [37129, 0.960], [38855, 0.960],
+    [40586, 0.960], [42313, 0.960], [44046, 0.960], [45776, 0.960], [47546, 0.960],
+    [49318, 0.960], [51092, 0.960], [52864, 0.960], [54641, 0.960], [56412, 0.960],
+    [58184, 0.955], [59957, 0.948], [61895, 0.939], [65695, 0.924], [69492, 0.916],
+    [73292, 0.905], [77094, 0.882], [80891, 0.859], [84693, 0.837], [88491, 0.812],
+    [92291, 0.789], [96091, 0.767], [99889, 0.743], [103694, 0.721], [107492, 0.696],
+    [111290, 0.673], [115090, 0.651], [118963, 0.627], [122857, 0.606], [126747, 0.585],
+    [130638, 0.564], [134527, 0.542], [138420, 0.523], [142312, 0.504], [146205, 0.485],
+    [150092, 0.465], [153982, 0.445], [157877, 0.425], [161766, 0.405], [165657, 0.385],
+    [Infinity, 0.365]
+  ];
+
+  // ---------------- helpers ----------------
+  const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
+  const pctFmt = new Intl.NumberFormat('nl-NL', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const numFmt = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 2 });
+
+  const $ = id => document.getElementById(id);
+
+  function parseNum(value) {
+    if (!value) return 0;
+    let s = String(value).replace(/[€\s]/g, '');
+    if (s.includes(',') && s.includes('.')) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else if (s.includes(',')) {
+      s = s.replace(',', '.');
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+      // "3.500" is een duizendtal, geen decimaal getal
+      s = s.replace(/\./g, '');
+    }
+    const n = parseFloat(s);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function percentageFor(income) {
+    for (const [max, pct] of BRACKETS) {
+      if (income <= max) return pct;
+    }
+    return BRACKETS[BRACKETS.length - 1][1];
+  }
+
+  // ---------------- netto salaris (schatting, belastingjaar 2026) ----------------
+  // Loonheffing box 1, algemene heffingskorting en arbeidskorting.
+  // Geen pensioenpremie, IACK of andere inhoudingen.
+  function incomeTax(income) {
+    if (income <= 0) return 0;
+    if (income <= 38883) return income * 0.3575;
+    if (income <= 78426) return 38883 * 0.3575 + (income - 38883) * 0.3756;
+    return 38883 * 0.3575 + (78426 - 38883) * 0.3756 + (income - 78426) * 0.495;
+  }
+
+  function generalCredit(income) {
+    return Math.max(0, 3115 - Math.max(0, income - 29736) * 0.06398);
+  }
+
+  function labourCredit(income) {
+    if (income <= 0) return 0;
+    if (income <= 11965) return income * 0.08324;
+    if (income <= 25845) return 996 + (income - 11965) * 0.31009;
+    if (income <= 45592) return 5300 + (income - 25845) * 0.0195;
+    if (income <= 132920) return 5685 - (income - 45592) * 0.0651;
+    return 0;
+  }
+
+  function netFromGross(monthlyGross) {
+    const gross = monthlyGross * 12;
+    if (gross <= 0) return 0;
+    const tax = incomeTax(gross);
+    const credits = Math.min(tax, generalCredit(gross) + labourCredit(gross));
+    return (gross - tax + credits) / 12;
+  }
+
+  // ---------------- state ----------------
+  let period = 'jaar';
+  let papaParent = 'dad';
+
+  // Salaris per gewerkt uur (per maand), zodat het inkomen naar rato meeschaalt
+  // met de werkuren. Wordt bijgewerkt zodra iemand zelf het salaris aanpast.
+  const workRate = { dad: null, mom: null };
+  const lastWork = { dad: 0, mom: 0 };
+
+  function monthlyIncome(id) {
+    const v = parseNum($(id).value);
+    return period === 'maand' ? v : v / 12;
+  }
+
+  function incomeId(key) {
+    return key === 'dad' ? 'income-dad' : 'income-mom';
+  }
+
+  function syncRate(key) {
+    const hours = lastWork[key];
+    workRate[key] = hours > 0 ? monthlyIncome(incomeId(key)) / hours : null;
+  }
+
+  function scaleSalary(key, oldHours, newHours) {
+    if (oldHours <= 0 || newHours <= 0 || !workRate[key]) return;
+    const monthly = workRate[key] * newHours;
+    const shown = period === 'maand' ? monthly : monthly * 12;
+    $(incomeId(key)).value = String(Math.round(shown));
+  }
+
+  // ---------------- scenario's ----------------
+  function renderScenarios({ dadNow, momNow, totalCost, countedBase, papa, dadMonthly, momMonthly }) {
+    const options = hours => {
+      const h = Math.max(0, Math.round(hours));
+      return [...new Set([h, Math.max(0, h - 4), Math.max(0, h - 8)])].sort((a, b) => b - a);
+    };
+
+    const rows = [];
+
+    for (const dadHours of options(dadNow)) {
+      for (const momHours of options(momNow)) {
+        const dadSalary = Math.round((workRate.dad || 0) * dadHours);
+        const momSalary = Math.round((workRate.mom || 0) * momHours);
+        const jointIncome = (dadSalary + momSalary) * 12;
+        // zonder werkuren geen recht op toeslag (arbeidseis)
+        const pct = dadHours > 0 && momHours > 0 ? percentageFor(jointIncome) : 0;
+        const scenarioToeslag = countedBase * pct;
+        const scenarioPay = Math.max(totalCost - scenarioToeslag, 0);
+        const scenarioNet = netFromGross(dadSalary) + netFromGross(momSalary);
+        const isCurrent = dadHours === Math.round(dadNow) && momHours === Math.round(momNow);
+
+        rows.push(
+          '<tr' + (isCurrent ? ' class="current"' : '') + '>' +
+            '<td>Vader <b>' + dadHours + '</b> uur · Moeder <b>' + momHours + '</b> uur' +
+              (isCurrent ? '<span class="chip">huidig</span>' : '') + '</td>' +
+            '<td data-label="Netto salaris">' + euro.format(scenarioNet) + '</td>' +
+            '<td data-label="Opvangkosten">' + euro.format(totalCost) + '</td>' +
+            '<td data-label="Toeslag">' + euro.format(scenarioToeslag) + '</td>' +
+            '<td data-label="Netto te betalen opvang">' + euro.format(scenarioPay) + '</td>' +
+            '<td data-label="Netto over">' + euro.format(scenarioNet - scenarioPay) + '</td>' +
+          '</tr>'
+        );
+      }
+    }
+
+    // papadag: één dag minder werken, salaris volgens het doorbetaalde percentage
+    if (papa && papa.days > 0 && papa.hours > 0) {
+      const papaIsDad = papa.parent === 'dad';
+      const otherHours = papaIsDad ? momNow : dadNow;
+      const otherSalary = Math.round(papaIsDad ? momMonthly : dadMonthly);
+      const jointIncome = (papa.salary + otherSalary) * 12;
+      const pct = otherHours > 0 ? percentageFor(jointIncome) : 0;
+      const papaToeslag = countedBase * pct;
+      const papaPay = Math.max(totalCost - papaToeslag, 0);
+      const papaNet = netFromGross(papa.salary) + netFromGross(otherSalary);
+
+      rows.splice(1, 0,
+        '<tr class="papa-row">' +
+          '<td>Papadag ' + (papaIsDad ? 'vader' : 'moeder') + ' · ' +
+            numFmt.format(papa.hours) + ' uur · ' + numFmt.format(papa.pct) + '% doorbetaald</td>' +
+          '<td data-label="Netto salaris">' + euro.format(papaNet) + '</td>' +
+          '<td data-label="Opvangkosten">' + euro.format(totalCost) + '</td>' +
+          '<td data-label="Toeslag">' + euro.format(papaToeslag) + '</td>' +
+          '<td data-label="Netto te betalen opvang">' + euro.format(papaPay) + '</td>' +
+          '<td data-label="Netto over">' + euro.format(papaNet - papaPay) + '</td>' +
+        '</tr>'
+      );
+    }
+
+    $('scenario-body').innerHTML = rows.join('');
+  }
+
+  // ---------------- render ----------------
+  function calculate() {
+    const dad = parseNum($('income-dad').value);
+    const mom = parseNum($('income-mom').value);
+    const careType = $('care-type').value;
+    const hours = parseNum($('hours').value);
+    const rate = parseNum($('rate').value);
+    const dadWork = parseNum($('work-dad').value);
+    const momWork = parseNum($('work-mom').value);
+
+    const factor = period === 'maand' ? 12 : 1;
+    const yearIncome = (dad + mom) * factor;
+
+    const maxRate = MAX_RATE[careType];
+    const pct = percentageFor(yearIncome);
+
+    const countedHours = Math.min(hours, MAX_HOURS_PER_MONTH);
+    const countedRate = Math.min(rate, maxRate);
+    const base = countedHours * countedRate;
+
+    const totalCost = hours * rate;
+    const toeslag = base * pct;
+    const ownCost = Math.max(totalCost - toeslag, 0);
+
+    // ---- result panel ----
+    $('toeslag').textContent = euro.format(toeslag);
+    $('toeslag-year').textContent = toeslag > 0
+      ? euro.format(toeslag * 12) + ' per jaar'
+      : 'Vul je gegevens in';
+    $('total-cost').textContent = euro.format(totalCost);
+    $('own-cost').textContent = euro.format(ownCost);
+
+    const share = totalCost > 0 ? Math.min(toeslag / totalCost, 1) : 0;
+    $('bar-paid').style.width = (share * 100).toFixed(2) + '%';
+    $('bar-own').style.width = ((1 - share) * 100).toFixed(2) + '%';
+
+    // ---- side info ----
+    $('year-income').textContent = euro.format(yearIncome);
+    $('pct').textContent = pctFmt.format(pct);
+
+    $('c-hours').textContent = numFmt.format(countedHours) + ' uur';
+    $('c-rate').textContent = euro.format(countedRate);
+    $('c-base').textContent = euro.format(base);
+    $('c-toeslag').textContent = euro.format(toeslag);
+    $('c-excess').textContent = euro.format(hours * Math.max(rate - maxRate, 0));
+
+    // ---- warnings ----
+    const warns = [];
+    if (hours > MAX_HOURS_PER_MONTH) {
+      warns.push(
+        'Je hebt ' + numFmt.format(hours) + ' uur ingevuld. De toeslag wordt berekend over maximaal ' +
+        MAX_HOURS_PER_MONTH + ' uur per kind per maand; de kosten daarboven betaal je volledig zelf.'
+      );
+    }
+    if (rate > maxRate) {
+      warns.push(
+        'Je uurtarief (' + euro.format(rate) + ') ligt boven het maximum van ' + euro.format(maxRate) +
+        ' voor deze opvangsoort. Over het deel daarboven krijg je geen toeslag.'
+      );
+    }
+    if (hours > 0 && rate > 0 && pct <= 0.365) {
+      warns.push('Bij dit inkomen geldt het laagste vergoedingspercentage van 36,5%.');
+    }
+    $('warnings').innerHTML = warns.map(w => '<div class="warn">' + w + '</div>').join('');
+
+    // ---- werkuren: arbeidseis + maandindruk, geen invloed op de hoogte ----
+    const perMonth = h => Math.round(h * 52 / 12);
+    $('work-dad-month').textContent = dadWork > 0 ? '≈ ' + numFmt.format(perMonth(dadWork)) + ' p/m' : 'geen werk';
+    $('work-mom-month').textContent = momWork > 0 ? '≈ ' + numFmt.format(perMonth(momWork)) + ' p/m' : 'geen werk';
+
+    const note = $('work-note');
+    if (dadWork <= 0 || momWork <= 0) {
+      note.className = 'note warn';
+      note.innerHTML = '<strong>Let op:</strong> bij 0 werkuren is niet voldaan aan de arbeidseis. ' +
+        'Dan bestaat er in principe geen recht op kinderopvangtoeslag, tenzij er sprake is van een studie of traject naar werk.';
+    } else {
+      note.className = 'note';
+      note.innerHTML = 'De werkuren zelf bepalen sinds 2023 niet meer de hoogte van de toeslag. ' +
+        'Pas je ze aan, dan wordt het ingevulde salaris naar rato meegerekend. ' +
+        'Verder telt alleen het aantal opvanguren (max. 230 per maand); elke ouder moet werken of studeren.';
+    }
+
+    // ---- max rate hint ----
+    $('max-rate-hint').textContent = 'max. ' + euro.format(maxRate) + ' per uur';
+
+    // ---- netto overzicht ----
+    const grossDad = monthlyIncome('income-dad');
+    const grossMom = monthlyIncome('income-mom');
+    const netDad = netFromGross(grossDad);
+    const netMom = netFromGross(grossMom);
+
+    $('gross-dad').textContent = euro.format(grossDad);
+    $('gross-mom').textContent = euro.format(grossMom);
+    $('gross-total').textContent = euro.format(grossDad + grossMom);
+
+    $('net-dad').textContent = euro.format(netDad);
+    $('net-mom').textContent = euro.format(netMom);
+    $('net-total').textContent = euro.format(netDad + netMom);
+
+    $('net-costs').textContent = euro.format(totalCost);
+    $('net-toeslag').textContent = euro.format(toeslag);
+    $('net-pay').textContent = euro.format(ownCost);
+    $('net-over').textContent = euro.format(netDad + netMom - ownCost);
+
+    // ---- papadag ----
+    const papaDays = Math.min(4, Math.max(0, parseNum($('papa-days').value)));
+    const papaPct = Math.min(100, Math.max(0, parseNum($('papa-pct').value)));
+    const papaIsDad = papaParent === 'dad';
+    const papaBaseHours = papaIsDad ? dadWork : momWork;
+    const papaHours = Math.max(0, papaBaseHours * (1 - papaDays / 5));
+    // alleen de papadag(en) worden voor dat percentage betaald; de andere dagen volledig
+    const papaSalary = Math.round(
+      (papaIsDad ? grossDad : grossMom) * (1 - (papaDays / 5) * (1 - papaPct / 100))
+    );
+
+    const papaSummary = $('papa-summary');
+    if (papaDays > 0 && papaHours > 0) {
+      papaSummary.innerHTML =
+        (papaIsDad ? 'Vader' : 'Moeder') +
+        ' werkt <strong>' + numFmt.format(papaHours) + ' uur</strong> per week. ' +
+        (papaDays === 1 ? 'De papadag wordt' : 'De papadagen worden') + ' voor <strong>' +
+        numFmt.format(papaPct) + '%</strong> doorbetaald: <strong>' + euro.format(papaSalary) +
+        '</strong> bruto per maand.';
+    } else {
+      papaSummary.textContent = papaDays > 0
+        ? 'Vul werkuren in om de papadag te berekenen.'
+        : 'Zet minimaal één dag per week in om de papadag te berekenen.';
+    }
+
+    // ---- alternatieven met minder werkuren ----
+    renderScenarios({
+      dadNow: dadWork,
+      momNow: momWork,
+      totalCost,
+      countedBase: base,
+      dadMonthly: grossDad,
+      momMonthly: grossMom,
+      papa: {
+        parent: papaParent,
+        days: papaDays,
+        pct: papaPct,
+        hours: papaHours,
+        salary: papaSalary
+      }
+    });
+  }
+
+  // ---------------- events ----------------
+  function onFieldChange(e) {
+    const id = e.target.id;
+
+    if (id === 'work-dad' || id === 'work-mom') {
+      const key = id === 'work-dad' ? 'dad' : 'mom';
+      const hours = parseNum(e.target.value);
+      scaleSalary(key, lastWork[key], hours);
+      if (hours > 0) lastWork[key] = hours;
+    } else if (id === 'income-dad' || id === 'income-mom') {
+      syncRate(id === 'income-dad' ? 'dad' : 'mom');
+    }
+
+    calculate();
+  }
+
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', onFieldChange);
+    el.addEventListener('change', onFieldChange);
+  });
+
+  // beginstand: salaris per uur vastleggen op basis van de ingevulde waarden
+  lastWork.dad = parseNum($('work-dad').value);
+  lastWork.mom = parseNum($('work-mom').value);
+  syncRate('dad');
+  syncRate('mom');
+
+  $('papa-parent').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn || btn.dataset.parent === papaParent) return;
+    papaParent = btn.dataset.parent;
+    $('papa-parent').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    calculate();
+  });
+
+  $('period-toggle').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn || btn.dataset.period === period) return;
+
+    // bedragen omrekenen, zodat het inkomen gelijk blijft bij het wisselen van eenheid
+    const factor = btn.dataset.period === 'jaar' ? 12 : 1 / 12;
+    ['income-dad', 'income-mom'].forEach(id => {
+      const el = $(id);
+      el.value = String(Math.round(parseNum(el.value) * factor));
+    });
+
+    period = btn.dataset.period;
+    $('period-toggle').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    $('period-1').textContent = period === 'maand' ? 'bruto p/m' : 'bruto p/j';
+    $('period-2').textContent = period === 'maand' ? 'bruto per maand' : 'bruto per jaar';
+    calculate();
+  });
+
+  calculate();
+</script>
+</body>
+</html>

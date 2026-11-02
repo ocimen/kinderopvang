@@ -1,0 +1,115 @@
+# AGENTS.md
+
+## Project
+
+Single-page **kinderopvangtoeslag calculator for 2026**. Parents enter gross salaries, working
+hours, childcare hours and an hourly rate; the page shows the monthly allowance, own contribution,
+net salaries, and a comparison of working-hour alternatives (including a papadag scenario).
+
+- One file: `index.html` (HTML + CSS in `<style>` + vanilla JS in `<script>`).
+- No build step, no dependencies, no framework, no package manager.
+- UI copy is Dutch; code and comments are a mix of English/Dutch. Keep new UI text Dutch.
+- Open `index.html` directly or run `python3 -m http.server` from this folder.
+
+## Domain rules (2026)
+
+These are deliberate and verified against official sources; do not "simplify" them away.
+
+- **Allowance** = `min(hours, 230) × min(rate, maxRate) × percentage`.
+- Max reimbursed hours: **230 per child per month** (`MAX_HOURS_PER_MONTH`).
+- Max hourly rates (`MAX_RATE`): dagopvang **€ 11,23**, BSO **€ 9,98**, gastouder **€ 8,49**.
+- Percentage table (`BRACKETS`): joint annual income → first-child percentage, 96% down to 36,5%.
+  The array is `[upperBound, percentage]`; the last bound is `Infinity`.
+- **The 140%-rule no longer exists.** Since 1 January 2023 working hours do not cap the number of
+  reimbursed hours (Belastingdienst: "Het maakt niet uit hoeveel uur u per maand werkt"). The only
+  hourly caps are the contract hours and the 230-hour limit. Working hours still matter for the
+  **arbeidseis** (both parents must work/study) and for the number of months worked.
+- Own contribution = total cost − allowance. `Netto over` = net salary − own contribution.
+
+## Net salary estimate
+
+`incomeTax`, `generalCredit`, `labourCredit`, `netFromGross` implement a simplified 2026 payroll tax:
+
+- Box 1: 35,75% up to € 38.883 · 37,56% up to € 78.426 · 49,50% above.
+- Algemene heffingskorting: max € 3.115, phased out from € 29.736 at 6,398%.
+- Arbeidskorting: 2026 build-up/phase-out schedule, max € 5.685.
+- Calculated annually on `monthly × 12`, then divided by 12.
+
+**Known exclusions** (documented in the UI): pension premium, IACK, holiday allowance/13th month,
+other employer deductions. Do not present these numbers as exact payslip values.
+
+## Implementation notes
+
+State and money flow:
+
+- `period` (`'maand' | 'jaar'`, default `'jaar'`) is a display unit only. `monthlyIncome(id)` always
+  returns a monthly amount. Switching the toggle **converts** the input values (×12 or ÷12); it must
+  not reinterpret them, otherwise the calculated income silently changes.
+- `workRate` stores salary per weekly hour; `lastWork` stores the previous hours. When hours change,
+  `scaleSalary` rewrites the salary from the remembered rate. Editing a salary calls `syncRate` to
+  re-anchor that rate. Do not replace this with repeated percentage math — it drifts.
+- `renderScenarios` builds the comparison table: three options per parent (current, −4, −8 hours,
+  floored at 0), 3×3 = 9 rows, current row first and marked "huidig". Salaries scale with the hours;
+  childcare hours and rate stay constant. If a scenario has 0 working hours for a parent, its
+  toeslag is forced to 0 (arbeidseis).
+- Papadag (`papaParent`, `papa-days`, `papa-pct`, default vader / 1 day / 70%): hours become
+  `current hours × (1 − days/5)`. Only the papadag day(s) are paid at the given percentage, so
+  salary = `current gross × (1 − (days/5) × (1 − pct/100))` — one day at 70% keeps 94% of the
+  monthly salary, two days keep 88%. Never apply the percentage to the whole salary. The row is
+  inserted right after the current scenario, uses the reduced income for both the toeslag
+  percentage and the net salary, keeps costs unchanged, and is hidden when `days = 0` or the
+  resulting hours are 0. Days are clamped to 0–4, percentage to 0–100. The papadag never alters
+  the main result or the net overview; it is a what-if only.
+- `parseNum` accepts Dutch input: comma decimals, `.` thousands separators, `€` and spaces.
+- Currency/percent formatting: `Intl.NumberFormat('nl-NL')` (`euro`, `pctFmt`).
+
+UI conventions:
+
+- CSS variables in `:root`; cards use `.card`, results use `.result-card`.
+- Responsive: `.app` becomes one column at 860px. The tables (`data-label` attributes) reflow into
+  stacked per-row lists at 820px — keep `data-label` in sync when adding columns.
+- Results are sticky on desktop; warnings appear in `#warnings`, the working-hours note in
+  `#work-note`.
+- Keep the page self-contained. Do not add CDNs, build tooling or external assets.
+
+## Verifying changes
+
+There is no test suite. Verify with:
+
+1. Syntax check the inline script:
+   ```bash
+   python3 - <<'PY'
+   import re
+   html = open('index.html').read()
+   open('/tmp/kot.js', 'w').write(re.search(r'<script>(.*?)</script>', html, re.S).group(1))
+   PY
+   node --check /tmp/kot.js
+   ```
+2. Spot-check math by hand or by running the script in a Node `vm` with a stubbed `document`
+   (`getElementById` returning `{ value, textContent, innerHTML, style, addEventListener,
+   querySelectorAll, classList }`). Defaults: **per jaar** selected, € 42.000/€ 30.000 (=
+   € 3.500/€ 2.500 p/m), 40/36 hours, 95,33 h, € 12,91 — expected toeslag € 968,85, own
+   contribution € 261,86, net salary € 5.219,01, net over € 4.957,15. The default rate is above the
+   dagopvang maximum, so the rate warning is expected on load.
+3. Render with headless Chrome (minimum window width on macOS is 500px):
+   ```bash
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+     --hide-scrollbars --screenshot=/tmp/shot.png --window-size=1200,1500 "file://$PWD/index.html"
+   ```
+
+## Updating for a new year
+
+Replace all of: `MAX_RATE`, `BRACKETS`, the tax constants in `incomeTax` / `generalCredit` /
+`labourCredit`, the "2026" strings in the title, eyebrow, and disclaimers. Re-check the maximum
+hourly rates and the toeslag table at belastingdienst.nl / rijksoverheid.nl — they change annually.
+Do not reintroduce the pre-2023 hours coupling.
+
+## Known caveats
+
+- The main calculation shows a warning for 0 working hours but still computes an allowance; the
+  scenario table forces the allowance to 0 in that case. Leave the warning in place, and resolve the
+  discrepancy in favour of the arbeidseis if you touch this logic.
+- The scenario table's salary for the current row may differ by a euro from the net overview if a
+  salary with cents was typed manually (scenario salaries are rounded to whole euros).
+- Holiday allowance is not included anywhere; real toeslag income is higher, so real allowances may
+  be slightly lower than shown.
