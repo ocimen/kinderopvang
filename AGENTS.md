@@ -88,7 +88,7 @@ There is no test suite. Verify with:
 2. Spot-check math by hand or by running the script in a Node `vm` with a stubbed `document`
    (`getElementById` returning `{ value, textContent, innerHTML, style, addEventListener,
    querySelectorAll, classList }`). Defaults: **per jaar** selected, € 42.000/€ 30.000 (=
-   € 3.500/€ 2.500 p/m), 40/36 hours, 95,33 h, € 12,91 — expected toeslag € 968,85, own
+   € 3.500/€ 2.500 p/m), 40/40 hours, 95,33 h, € 12,91 — expected toeslag € 968,85, own
    contribution € 261,86, net salary € 5.219,01, net over € 4.957,15. The default rate is above the
    dagopvang maximum, so the rate warning is expected on load.
 3. Render with headless Chrome (minimum window width on macOS is 500px):
