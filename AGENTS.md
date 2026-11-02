@@ -60,8 +60,27 @@ State and money flow:
   percentage and the net salary, keeps costs unchanged, and is hidden when `days = 0` or the
   resulting hours are 0. Days are clamped to 0–4, percentage to 0–100. The papadag never alters
   the main result or the net overview; it is a what-if only.
-- `parseNum` accepts Dutch input: comma decimals, `.` thousands separators, `€` and spaces.
-- Currency/percent formatting: `Intl.NumberFormat('nl-NL')` (`euro`, `pctFmt`).
+- `parseNum` accepts both Dutch and English input: comma decimals, `.`/`,` thousands separators,
+  `€` and spaces. A lone comma is a decimal, unless the value looks like English grouping
+  (`42,000` → 42000) while the page is in English.
+- Currency/percent formatting: `Intl.NumberFormat`, locale `nl-NL` or `en-GB` (`euro`, `pctFmt`,
+  `numFmt`, rebuilt by `rebuildFormatters()`).
+
+Language (NL/EN):
+
+- Every UI string lives in `I18N.nl` / `I18N.en` at the top of the script. `t(key, vars)` looks a
+  key up in the active language and replaces `{placeholders}`. Never hardcode Dutch text in
+  `calculate()` or `renderScenarios()` — route it through `t()` and add the key to **both** tables.
+- Static markup is translated by `applyLanguage()`: `data-i18n="key"` (textContent),
+  `data-i18n-html="key"` (innerHTML, used for the footer), `data-label-key="key"` (the `data-label`
+  used by the stacked mobile layout).
+- `lang` defaults to `nl`, is persisted in `localStorage['kot-lang']`, and drives
+  `document.documentElement.lang`, `document.title` and the formatters.
+- On a language switch the input fields are read with the *old* locale first, then rewritten by
+  `formatInput()` (`42.000` ↔ `42,000`, `95,33` ↔ `95.33`). Reading them after the switch
+  reinterprets the numbers.
+- Dutch domain terms stay recognisable in English (`papadag`, `arbeidseis`, `gastouder`, `BSO`), with
+  an English gloss where it helps.
 
 UI conventions:
 
@@ -96,6 +115,13 @@ There is no test suite. Verify with:
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
      --hide-scrollbars --screenshot=/tmp/shot.png --window-size=1200,1500 "file://$PWD/index.html"
    ```
+4. Check the English version by forcing the language and dumping the rendered DOM:
+   ```bash
+   sed "s/  let lang = 'nl';/  let lang = 'en';/" index.html > /tmp/kot-en.html
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+     --dump-dom "file:///tmp/kot-en.html" | grep -c "€"   # sanity check: page renders
+   ```
+   The screenshot at 500px is the one to check for wrapped labels and the language switch.
 
 ## Updating for a new year
 

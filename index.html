@@ -40,6 +40,42 @@
 
   header { margin-bottom: 28px; }
 
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    background: #e7ebf6;
+    border-radius: 9px;
+  }
+
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 650;
+    letter-spacing: .05em;
+    color: var(--muted);
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background .15s, color .15s, box-shadow .15s;
+  }
+
+  .lang-switch button.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(23, 33, 74, .14);
+  }
+
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -54,6 +90,8 @@
     border-radius: 999px;
     margin-bottom: 14px;
   }
+
+  .header-top .eyebrow { margin-bottom: 0; }
 
   h1 {
     font-size: clamp(26px, 4vw, 38px);
@@ -116,6 +154,8 @@
     font-size: 12.5px;
     color: var(--muted);
   }
+
+  .label-row .hint { white-space: nowrap; }
 
   .input {
     display: flex;
@@ -586,9 +626,15 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="eyebrow">Rekenhulp · 2026</div>
-      <h1>Kinderopvangtoeslag berekenen</h1>
-      <p class="lede">
+      <div class="header-top">
+        <div class="eyebrow" data-i18n="eyebrow">Rekenhulp · 2026</div>
+        <div class="lang-switch" id="lang-switch" aria-label="Taal / Language">
+          <button type="button" data-lang="nl" class="active">NL</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+      <h1 data-i18n="h1">Kinderopvangtoeslag berekenen</h1>
+      <p class="lede" data-i18n="lede">
         Vul de inkomens, werkuren, het aantal opvanguren en het uurtarief in. Je ziet direct wat je per
         maand aan kinderopvang betaalt, welk deel de overheid vergoedt en wat je netto overhoudt.
       </p>
@@ -597,27 +643,27 @@
     <div class="app">
       <!-- ---------------- input ---------------- -->
       <section class="card">
-        <h2>Jullie situatie</h2>
+        <h2 data-i18n="situation">Jullie situatie</h2>
 
         <div class="field">
           <div class="label-row">
-            <span class="label">Inkomen vader</span>
+            <span class="label" data-i18n="incomeDad">Inkomen vader</span>
             <div class="segmented" id="period-toggle">
-              <button type="button" data-period="maand">per maand</button>
-              <button type="button" class="active" data-period="jaar">per jaar</button>
+              <button type="button" data-period="maand" data-i18n="perMonth">per maand</button>
+              <button type="button" class="active" data-period="jaar" data-i18n="perYear">per jaar</button>
             </div>
           </div>
           <div class="input">
             <span class="prefix">€</span>
             <input id="income-dad" type="text" inputmode="decimal" placeholder="42.000" value="42.000" autocomplete="off">
-            <span class="suffix" id="period-1">bruto p/j</span>
+            <span class="suffix" id="period-1" data-i18n="grossPerYear">bruto p/j</span>
           </div>
         </div>
 
         <div class="field">
           <div class="label-row">
-            <span class="label">Inkomen moeder</span>
-            <span class="hint" id="period-2">bruto per jaar</span>
+            <span class="label" data-i18n="incomeMom">Inkomen moeder</span>
+            <span class="hint" id="period-2" data-i18n="grossPerYearLong">bruto per jaar</span>
           </div>
           <div class="input">
             <span class="prefix">€</span>
@@ -630,23 +676,23 @@
         <div class="grid-2">
           <div class="field">
             <div class="label-row">
-              <label for="work-dad">Werkuren vader</label>
+              <label for="work-dad" data-i18n="workDad">Werkuren vader</label>
               <span class="hint" id="work-dad-month">—</span>
             </div>
             <div class="input">
               <input id="work-dad" type="text" inputmode="decimal" placeholder="40" value="40" autocomplete="off">
-              <span class="suffix">uur p/w</span>
+              <span class="suffix" data-i18n="hoursPerWeek">uur p/w</span>
             </div>
           </div>
 
           <div class="field">
             <div class="label-row">
-              <label for="work-mom">Werkuren moeder</label>
+              <label for="work-mom" data-i18n="workMom">Werkuren moeder</label>
               <span class="hint" id="work-mom-month">—</span>
             </div>
             <div class="input">
               <input id="work-mom" type="text" inputmode="decimal" placeholder="40" value="40" autocomplete="off">
-              <span class="suffix">uur p/w</span>
+              <span class="suffix" data-i18n="hoursPerWeek">uur p/w</span>
             </div>
           </div>
         </div>
@@ -657,14 +703,14 @@
 
         <div class="field">
           <div class="label-row">
-            <span class="label">Soort opvang</span>
+            <span class="label" data-i18n="careType">Soort opvang</span>
             <span class="hint" id="max-rate-hint">max. € 11,23 per uur</span>
           </div>
           <div class="input select-wrap">
             <select id="care-type">
-              <option value="dagopvang">Dagopvang (kinderdagverblijf)</option>
-              <option value="bso">Buitenschoolse opvang (BSO)</option>
-              <option value="gastouder">Gastouderopvang</option>
+              <option value="dagopvang" data-i18n="careDagopvang">Dagopvang (kinderdagverblijf)</option>
+              <option value="bso" data-i18n="careBso">Buitenschoolse opvang (BSO)</option>
+              <option value="gastouder" data-i18n="careGastouder">Gastouderopvang</option>
             </select>
           </div>
         </div>
@@ -672,22 +718,22 @@
         <div class="grid-2">
           <div class="field">
             <div class="label-row">
-              <label for="hours">Uren per maand</label>
+              <label for="hours" data-i18n="hoursPerMonth">Uren per maand</label>
             </div>
             <div class="input">
               <input id="hours" type="text" inputmode="decimal" placeholder="95,33" value="95,33" autocomplete="off">
-              <span class="suffix">uur</span>
+              <span class="suffix" data-i18n="hoursSuffix">uur</span>
             </div>
           </div>
 
           <div class="field">
             <div class="label-row">
-              <label for="rate">Uurtarief</label>
+              <label for="rate" data-i18n="hourlyRate">Uurtarief</label>
             </div>
             <div class="input">
               <span class="prefix">€</span>
               <input id="rate" type="text" inputmode="decimal" placeholder="12,91" value="12,91" autocomplete="off">
-              <span class="suffix">p/u</span>
+              <span class="suffix" data-i18n="rateSuffix">p/u</span>
             </div>
           </div>
         </div>
@@ -695,21 +741,21 @@
         <div class="divider"></div>
 
         <div class="row" style="border-top:0;padding-top:0">
-          <span class="k">Gezamenlijk toetsingsinkomen per jaar</span>
+          <span class="k" data-i18n="jointIncome">Gezamenlijk toetsingsinkomen per jaar</span>
           <span class="v" id="year-income">—</span>
         </div>
         <div class="row" style="padding-top:0">
-          <span class="k">Vergoedingspercentage</span>
+          <span class="k" data-i18n="reimbPct">Vergoedingspercentage</span>
           <span class="v" id="pct">—</span>
         </div>
       </section>
 
       <!-- ---------------- result ---------------- -->
       <section class="card result-card">
-        <h2>Uitkomst per maand</h2>
+        <h2 data-i18n="monthlyResult">Uitkomst per maand</h2>
 
         <div class="result-main">
-          <div class="result-label">Kinderopvangtoeslag</div>
+          <div class="result-label" data-i18n="allowance">Kinderopvangtoeslag</div>
           <div class="result-value" id="toeslag">€ 0,00</div>
           <div class="result-sub" id="toeslag-year">— per jaar</div>
         </div>
@@ -719,17 +765,17 @@
           <div class="own" id="bar-own" style="width:100%"></div>
         </div>
         <div class="legend">
-          <span><i class="dot paid"></i>Toeslag</span>
-          <span><i class="dot own"></i>Eigen bijdrage</span>
+          <span><i class="dot paid"></i><span data-i18n="allowanceLegend">Toeslag</span></span>
+          <span><i class="dot own"></i><span data-i18n="ownContribution">Eigen bijdrage</span></span>
         </div>
 
         <div class="rows">
           <div class="row">
-            <span class="k">Totale opvangkosten</span>
+            <span class="k" data-i18n="totalCosts">Totale opvangkosten</span>
             <span class="v" id="total-cost">€ 0,00</span>
           </div>
           <div class="row total">
-            <span class="k">Eigen bijdrage</span>
+            <span class="k" data-i18n="ownContribution">Eigen bijdrage</span>
             <span class="v" id="own-cost">€ 0,00</span>
           </div>
         </div>
@@ -737,71 +783,71 @@
         <div class="warnings" id="warnings"></div>
 
         <details>
-          <summary>Berekening</summary>
+          <summary data-i18n="calculation">Berekening</summary>
           <ul class="calc-list">
-            <li><span>Uren die meetellen (max. 230)</span><span id="c-hours">—</span></li>
-            <li><span>Uurtarief dat meetelt</span><span id="c-rate">—</span></li>
-            <li><span>Grondslag (uren × tarief)</span><span id="c-base">—</span></li>
-            <li><span>Toeslag (grondslag × percentage)</span><span id="c-toeslag">—</span></li>
-            <li><span>Kosten boven het maximumtarief</span><span id="c-excess">—</span></li>
+            <li><span data-i18n="calcHours">Uren die meetellen (max. 230)</span><span id="c-hours">—</span></li>
+            <li><span data-i18n="calcRate">Uurtarief dat meetelt</span><span id="c-rate">—</span></li>
+            <li><span data-i18n="calcBase">Grondslag (uren × tarief)</span><span id="c-base">—</span></li>
+            <li><span data-i18n="calcToeslag">Toeslag (grondslag × percentage)</span><span id="c-toeslag">—</span></li>
+            <li><span data-i18n="calcExcess">Kosten boven het maximumtarief</span><span id="c-excess">—</span></li>
           </ul>
         </details>
       </section>
     </div>
 
     <section class="card net-card">
-      <h2>Netto overzicht per maand</h2>
+      <h2 data-i18n="netOverview">Netto overzicht per maand</h2>
       <div class="table-wrap">
         <table class="net-table">
           <thead>
             <tr>
               <th></th>
-              <th>Vader</th>
-              <th>Moeder</th>
-              <th>Totaal</th>
+              <th data-i18n="father">Vader</th>
+              <th data-i18n="mother">Moeder</th>
+              <th data-i18n="total">Totaal</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Bruto salaris</td>
-              <td data-label="Vader" id="gross-dad">—</td>
-              <td data-label="Moeder" id="gross-mom">—</td>
-              <td data-label="Totaal" id="gross-total">—</td>
+              <td data-i18n="grossSalary">Bruto salaris</td>
+              <td data-label="Vader" data-label-key="father" id="gross-dad">—</td>
+              <td data-label="Moeder" data-label-key="mother" id="gross-mom">—</td>
+              <td data-label="Totaal" data-label-key="total" id="gross-total">—</td>
             </tr>
             <tr>
-              <td>Netto salaris</td>
-              <td data-label="Vader" id="net-dad">—</td>
-              <td data-label="Moeder" id="net-mom">—</td>
-              <td data-label="Totaal" id="net-total">—</td>
+              <td data-i18n="netSalary">Netto salaris</td>
+              <td data-label="Vader" data-label-key="father" id="net-dad">—</td>
+              <td data-label="Moeder" data-label-key="mother" id="net-mom">—</td>
+              <td data-label="Totaal" data-label-key="total" id="net-total">—</td>
             </tr>
             <tr>
-              <td>Totale opvangkosten</td>
+              <td data-i18n="totalCosts">Totale opvangkosten</td>
               <td></td>
               <td></td>
-              <td data-label="Totaal" id="net-costs">—</td>
+              <td data-label="Totaal" data-label-key="total" id="net-costs">—</td>
             </tr>
             <tr>
-              <td>Kinderopvangtoeslag</td>
+              <td data-i18n="allowance">Kinderopvangtoeslag</td>
               <td></td>
               <td></td>
-              <td data-label="Totaal" id="net-toeslag">—</td>
+              <td data-label="Totaal" data-label-key="total" id="net-toeslag">—</td>
             </tr>
             <tr>
-              <td>Netto te betalen opvang</td>
+              <td data-i18n="netPay">Netto te betalen opvang</td>
               <td></td>
               <td></td>
-              <td data-label="Totaal" id="net-pay">—</td>
+              <td data-label="Totaal" data-label-key="total" id="net-pay">—</td>
             </tr>
             <tr class="final">
-              <td>Netto over</td>
+              <td data-i18n="netOver">Netto over</td>
               <td></td>
               <td></td>
-              <td data-label="Totaal" id="net-over">—</td>
+              <td data-label="Totaal" data-label-key="total" id="net-over">—</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="net-note">
+      <p class="net-note" data-i18n="netNote">
         Netto salaris is een schatting op basis van de loonheffing en de algemene en arbeidskorting van 2026,
         gerekend met 12 maandsalarissen en exclusief vakantiegeld, pensioenpremie, IACK en overige inhoudingen
         van je werkgever. De toeslag is al verwerkt in de netto te betalen opvang.
@@ -810,8 +856,8 @@
     </section>
 
     <section class="card net-card">
-      <h2>Wat als je minder gaat werken?</h2>
-      <p class="table-intro">
+      <h2 data-i18n="scenariosTitle">Wat als je minder gaat werken?</h2>
+      <p class="table-intro" data-i18n="scenariosIntro">
         Vergelijk je huidige situatie met minder werkuren. Bij de alternatieven rekenen we het salaris naar
         rato om; bij de papadag gebruiken we het doorbetaalde percentage. De opvanguren en het uurtarief
         blijven in elke situatie gelijk.
@@ -819,8 +865,8 @@
 
       <div class="papa-panel">
         <div class="papa-copy">
-          <h3>Papadag</h3>
-          <p>
+          <h3 data-i18n="papadagTitle">Papadag</h3>
+          <p data-i18n="papadagCopy">
             Eén dag per week minder werken. Alleen de papadag zelf wordt voor het opgegeven percentage
             doorbetaald; de overige dagen behoud je je volledige salaris. De werkuren dalen met een
             vijfde per dag.
@@ -829,23 +875,23 @@
 
         <div class="papa-controls">
           <div class="field">
-            <span class="label">Wie neemt de papadag?</span>
+            <span class="label" data-i18n="papadagWho">Wie neemt de papadag?</span>
             <div class="segmented" id="papa-parent">
-              <button type="button" class="active" data-parent="dad">Vader</button>
-              <button type="button" data-parent="mom">Moeder</button>
+              <button type="button" class="active" data-parent="dad" data-i18n="father">Vader</button>
+              <button type="button" data-parent="mom" data-i18n="mother">Moeder</button>
             </div>
           </div>
 
           <div class="field">
-            <label for="papa-days">Dagen per week</label>
+            <label for="papa-days" data-i18n="papadagDays">Dagen per week</label>
             <div class="input">
               <input id="papa-days" type="text" inputmode="decimal" value="1" autocomplete="off">
-              <span class="suffix">dag</span>
+              <span class="suffix" data-i18n="daySuffix">dag</span>
             </div>
           </div>
 
           <div class="field">
-            <label for="papa-pct">Doorbetaald</label>
+            <label for="papa-pct" data-i18n="papadagPaid">Doorbetaald</label>
             <div class="input">
               <input id="papa-pct" type="text" inputmode="decimal" value="70" autocomplete="off">
               <span class="suffix">%</span>
@@ -860,24 +906,24 @@
         <table class="net-table scenario-table">
           <thead>
             <tr>
-              <th>Situatie</th>
-              <th>Netto salaris</th>
-              <th>Opvangkosten</th>
-              <th>Toeslag</th>
-              <th>Netto te betalen opvang</th>
-              <th>Netto over</th>
+              <th data-i18n="situationCol">Situatie</th>
+              <th data-i18n="netSalary">Netto salaris</th>
+              <th data-i18n="costsCol">Opvangkosten</th>
+              <th data-i18n="allowanceLegend">Toeslag</th>
+              <th data-i18n="netPay">Netto te betalen opvang</th>
+              <th data-i18n="netOver">Netto over</th>
             </tr>
           </thead>
           <tbody id="scenario-body"></tbody>
         </table>
       </div>
-      <p class="net-note">
+      <p class="net-note" data-i18n="scenarioNote">
         Netto salaris is het netto-inkomen van jullie samen. Netto over = netto salaris − netto te betalen
         opvang. De berekening gaat uit van dezelfde opvanguren en hetzelfde tarief in elke situatie.
       </p>
     </section>
 
-    <footer>
+    <footer data-i18n-html="footer">
       <strong>Let op:</strong> dit is een indicatie op basis van de regels en bedragen voor 2026, voor één kind
       (het eerste kind). Sinds 2023 bepalen de werkuren niet meer de hoogte van de toeslag; het aantal
       gewerkte maanden telt wel mee (max. 230 uur per gewerkte maand). Er is geen rekening gehouden met
@@ -913,10 +959,208 @@
     [Infinity, 0.365]
   ];
 
+  // ---------------- taal / language ----------------
+  const I18N = {
+    nl: {
+      docTitle: 'Kinderopvangtoeslag calculator 2026',
+      eyebrow: 'Rekenhulp · 2026',
+      h1: 'Kinderopvangtoeslag berekenen',
+      lede: 'Vul de inkomens, werkuren, het aantal opvanguren en het uurtarief in. Je ziet direct wat je per maand aan kinderopvang betaalt, welk deel de overheid vergoedt en wat je netto overhoudt.',
+      situation: 'Jullie situatie',
+      incomeDad: 'Inkomen vader',
+      incomeMom: 'Inkomen moeder',
+      perMonth: 'per maand',
+      perYear: 'per jaar',
+      grossPerMonth: 'bruto p/m',
+      grossPerYear: 'bruto p/j',
+      grossPerMonthLong: 'bruto per maand',
+      grossPerYearLong: 'bruto per jaar',
+      workDad: 'Werkuren vader',
+      workMom: 'Werkuren moeder',
+      hoursPerWeek: 'uur p/w',
+      hoursPerMonth: 'Uren per maand',
+      hourlyRate: 'Uurtarief',
+      hoursSuffix: 'uur',
+      rateSuffix: 'p/u',
+      careType: 'Soort opvang',
+      careDagopvang: 'Dagopvang (kinderdagverblijf)',
+      careBso: 'Buitenschoolse opvang (BSO)',
+      careGastouder: 'Gastouderopvang',
+      jointIncome: 'Gezamenlijk toetsingsinkomen per jaar',
+      reimbPct: 'Vergoedingspercentage',
+      monthlyResult: 'Uitkomst per maand',
+      allowance: 'Kinderopvangtoeslag',
+      allowanceLegend: 'Toeslag',
+      ownContribution: 'Eigen bijdrage',
+      totalCosts: 'Totale opvangkosten',
+      calculation: 'Berekening',
+      calcHours: 'Uren die meetellen (max. 230)',
+      calcRate: 'Uurtarief dat meetelt',
+      calcBase: 'Grondslag (uren × tarief)',
+      calcToeslag: 'Toeslag (grondslag × percentage)',
+      calcExcess: 'Kosten boven het maximumtarief',
+      netOverview: 'Netto overzicht per maand',
+      father: 'Vader',
+      mother: 'Moeder',
+      total: 'Totaal',
+      grossSalary: 'Bruto salaris',
+      netSalary: 'Netto salaris',
+      netPay: 'Netto te betalen opvang',
+      netOver: 'Netto over',
+      netNote: 'Netto salaris is een schatting op basis van de loonheffing en de algemene en arbeidskorting van 2026, gerekend met 12 maandsalarissen en exclusief vakantiegeld, pensioenpremie, IACK en overige inhoudingen van je werkgever. De toeslag is al verwerkt in de netto te betalen opvang. Netto over = totaal netto salaris − netto te betalen opvang.',
+      scenariosTitle: 'Wat als je minder gaat werken?',
+      scenariosIntro: 'Vergelijk je huidige situatie met minder werkuren. Bij de alternatieven rekenen we het salaris naar rato om; bij de papadag gebruiken we het doorbetaalde percentage. De opvanguren en het uurtarief blijven in elke situatie gelijk.',
+      papadagTitle: 'Papadag',
+      papadagCopy: 'Eén dag per week minder werken. Alleen de papadag zelf wordt voor het opgegeven percentage doorbetaald; de overige dagen behoud je je volledige salaris. De werkuren dalen met een vijfde per dag.',
+      papadagWho: 'Wie neemt de papadag?',
+      papadagDays: 'Dagen per week',
+      papadagPaid: 'Doorbetaald',
+      daySuffix: 'dag',
+      situationCol: 'Situatie',
+      costsCol: 'Opvangkosten',
+      scenarioNote: 'Netto salaris is het netto-inkomen van jullie samen. Netto over = netto salaris − netto te betalen opvang. De berekening gaat uit van dezelfde opvanguren en hetzelfde tarief in elke situatie.',
+      footer: '<strong>Let op:</strong> dit is een indicatie op basis van de regels en bedragen voor 2026, voor één kind (het eerste kind). Sinds 2023 bepalen de werkuren niet meer de hoogte van de toeslag; het aantal gewerkte maanden telt wel mee (max. 230 uur per gewerkte maand). Er is geen rekening gehouden met co-ouderschap of andere toeslagen. We rekenen met 12 × het bruto maandsalaris; vakantiegeld en een dertiende maand tellen in werkelijkheid mee in het toetsingsinkomen en kunnen het bedrag beïnvloeden. Aan deze berekening kun je geen rechten ontlenen.',
+      current: 'huidig',
+      emptyResult: 'Vul je gegevens in',
+      perYearShort: 'per jaar',
+      toeslagPerYear: '{amount} per jaar',
+      hoursShort: '{n} uur',
+      noWork: 'geen werk',
+      perMonthShort: '≈ {n} p/m',
+      maxRateHint: 'max. {rate} per uur',
+      warnHours: 'Je hebt {n} uur ingevuld. De toeslag wordt berekend over maximaal {max} uur per kind per maand; de kosten daarboven betaal je volledig zelf.',
+      warnRate: 'Je uurtarief ({rate}) ligt boven het maximum van {max} voor deze opvangsoort. Over het deel daarboven krijg je geen toeslag.',
+      warnLowest: 'Bij dit inkomen geldt het laagste vergoedingspercentage van 36,5%.',
+      workNoteWarn: '<strong>Let op:</strong> bij 0 werkuren is niet voldaan aan de arbeidseis. Dan bestaat er in principe geen recht op kinderopvangtoeslag, tenzij er sprake is van een studie of traject naar werk.',
+      workNote: 'De werkuren zelf bepalen sinds 2023 niet meer de hoogte van de toeslag. Pas je ze aan, dan wordt het ingevulde salaris naar rato meegerekend. Verder telt alleen het aantal opvanguren (max. 230 per maand); elke ouder moet werken of studeren.',
+      papaSummary: '{parent} werkt <strong>{hours} uur</strong> per week. De papadag wordt voor <strong>{pct}%</strong> doorbetaald: <strong>{salary}</strong> bruto per maand.',
+      papaSummaryPlural: '{parent} werkt <strong>{hours} uur</strong> per week. De papadagen worden voor <strong>{pct}%</strong> doorbetaald: <strong>{salary}</strong> bruto per maand.',
+      papaNoHours: 'Vul werkuren in om de papadag te berekenen.',
+      papaNoDays: 'Zet minimaal één dag per week in om de papadag te berekenen.',
+      scenarioRow: '{dad} <b>{dh}</b> uur · {mom} <b>{mh}</b> uur',
+      papaRow: 'Papadag {parent} · {hours} uur · {pct}% doorbetaald',
+      papaDad: 'vader',
+      papaMom: 'moeder',
+      papaDadCap: 'vader',
+      papaMomCap: 'moeder'
+    },
+    en: {
+      docTitle: 'Childcare allowance calculator 2026',
+      eyebrow: 'Calculator · 2026',
+      h1: 'Calculate your childcare allowance',
+      lede: 'Enter the incomes, working hours, childcare hours and hourly rate. You immediately see what you pay for childcare each month, how much the government reimburses and what you have left.',
+      situation: 'Your situation',
+      incomeDad: "Father's income",
+      incomeMom: "Mother's income",
+      perMonth: 'per month',
+      perYear: 'per year',
+      grossPerMonth: 'gross p/m',
+      grossPerYear: 'gross p/y',
+      grossPerMonthLong: 'gross per month',
+      grossPerYearLong: 'gross per year',
+      workDad: "Father's working hours",
+      workMom: "Mother's working hours",
+      hoursPerWeek: 'hrs p/w',
+      hoursPerMonth: 'Hours per month',
+      hourlyRate: 'Hourly rate',
+      hoursSuffix: 'hours',
+      rateSuffix: 'per hr',
+      careType: 'Type of childcare',
+      careDagopvang: 'Daycare (childcare centre)',
+      careBso: 'After-school care (BSO)',
+      careGastouder: 'Childminder (gastouder)',
+      jointIncome: 'Joint assessable income per year',
+      reimbPct: 'Reimbursement percentage',
+      monthlyResult: 'Result per month',
+      allowance: 'Childcare allowance',
+      allowanceLegend: 'Allowance',
+      ownContribution: 'Own contribution',
+      totalCosts: 'Total childcare costs',
+      calculation: 'Calculation',
+      calcHours: 'Hours counted (max. 230)',
+      calcRate: 'Hourly rate counted',
+      calcBase: 'Base (hours × rate)',
+      calcToeslag: 'Allowance (base × percentage)',
+      calcExcess: 'Costs above the maximum rate',
+      netOverview: 'Net monthly overview',
+      father: 'Father',
+      mother: 'Mother',
+      total: 'Total',
+      grossSalary: 'Gross salary',
+      netSalary: 'Net salary',
+      netPay: 'Net childcare costs',
+      netOver: 'Left over',
+      netNote: 'Net salary is an estimate based on the 2026 payroll tax, general tax credit and employment tax credit, calculated on 12 monthly salaries and excluding holiday allowance, pension contributions, IACK and other employer deductions. The allowance is already included in the net childcare costs. Left over = total net salary − net childcare costs.',
+      scenariosTitle: 'What if you work fewer hours?',
+      scenariosIntro: 'Compare your current situation with fewer working hours. For the alternatives the salary is scaled proportionally; for the papadag we use the paid percentage. Childcare hours and the hourly rate stay the same in every situation.',
+      papadagTitle: 'Papadag',
+      papadagCopy: 'One day a week less work. Only the papadag itself is paid at the percentage you enter; you keep your full salary for the other days. Working hours drop by one fifth per day.',
+      papadagWho: 'Who takes the papadag?',
+      papadagDays: 'Days per week',
+      papadagPaid: 'Paid',
+      daySuffix: 'day',
+      situationCol: 'Situation',
+      costsCol: 'Childcare costs',
+      scenarioNote: 'Net salary is the combined net income. Left over = net salary − net childcare costs. The calculation assumes the same childcare hours and rate in every situation.',
+      footer: '<strong>Note:</strong> this is an indication based on the rules and amounts for 2026, for one child (the first child). Since 2023 working hours no longer determine the amount of the allowance; the number of months worked does count (max. 230 hours per month worked). Co-parenting and other allowances are not taken into account. We calculate with 12 × the gross monthly salary; holiday allowance and a 13th month do count towards the assessable income in reality and can change the amount. No rights can be derived from this calculation.',
+      current: 'current',
+      emptyResult: 'Enter your details',
+      perYearShort: 'per year',
+      toeslagPerYear: '{amount} per year',
+      hoursShort: '{n} hours',
+      noWork: 'not working',
+      perMonthShort: '≈ {n} p/m',
+      maxRateHint: 'max. {rate} per hour',
+      warnHours: 'You entered {n} hours. The allowance is calculated on a maximum of {max} hours per child per month; the costs above that are fully yours.',
+      warnRate: 'Your hourly rate ({rate}) is above the maximum of {max} for this type of childcare. You receive no allowance for the part above it.',
+      warnLowest: 'At this income the lowest reimbursement percentage of 36.5% applies.',
+      workNoteWarn: '<strong>Note:</strong> with 0 working hours the working requirement (arbeidseis) is not met. In principle there is then no entitlement to childcare allowance, unless you are studying or in a work programme.',
+      workNote: 'Since 2023 working hours no longer determine the amount of the allowance. If you change them, the salary you entered is scaled proportionally. Only the number of childcare hours counts (max. 230 per month); each parent must work or study.',
+      papaSummary: '{parent} works <strong>{hours} hours</strong> per week. The papadag is paid at <strong>{pct}%</strong>: <strong>{salary}</strong> gross per month.',
+      papaSummaryPlural: '{parent} works <strong>{hours} hours</strong> per week. The papadag days are paid at <strong>{pct}%</strong>: <strong>{salary}</strong> gross per month.',
+      papaNoHours: 'Enter working hours to calculate the papadag.',
+      papaNoDays: 'Set at least one day per week to calculate the papadag.',
+      scenarioRow: '{dad} <b>{dh}</b> hrs · {mom} <b>{mh}</b> hrs',
+      papaRow: "{parent}'s papadag · {hours} hrs · {pct}% paid",
+      papaDad: 'father',
+      papaMom: 'mother',
+      papaDadCap: 'Father',
+      papaMomCap: 'Mother'
+    }
+  };
+
+  let lang = 'nl';
+  try {
+    const saved = localStorage.getItem('kot-lang');
+    if (saved === 'nl' || saved === 'en') lang = saved;
+  } catch (err) { /* localStorage kan geblokkeerd zijn */ }
+
+  function t(key, vars) {
+    const table = I18N[lang] || I18N.nl;
+    let s = table[key] !== undefined ? table[key] : I18N.nl[key];
+    if (s === undefined) return key;
+    if (vars) {
+      for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    }
+    return s;
+  }
+
   // ---------------- helpers ----------------
-  const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
-  const pctFmt = new Intl.NumberFormat('nl-NL', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const numFmt = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 2 });
+  let euro, pctFmt, numFmt;
+
+  function rebuildFormatters() {
+    const loc = lang === 'nl' ? 'nl-NL' : 'en-GB';
+    euro = new Intl.NumberFormat(loc, { style: 'currency', currency: 'EUR' });
+    pctFmt = new Intl.NumberFormat(loc, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    numFmt = new Intl.NumberFormat(loc, { maximumFractionDigits: 2 });
+  }
+
+  // Ingevulde getallen in de notatie van de actieve taal zetten (42.000 <-> 42,000).
+  function formatInput(n) {
+    return new Intl.NumberFormat(lang === 'nl' ? 'nl-NL' : 'en-GB', { maximumFractionDigits: 2 }).format(n);
+  }
+
+  rebuildFormatters();
 
   const $ = id => document.getElementById(id);
 
@@ -924,9 +1168,19 @@
     if (!value) return 0;
     let s = String(value).replace(/[€\s]/g, '');
     if (s.includes(',') && s.includes('.')) {
-      s = s.replace(/\./g, '').replace(',', '.');
+      // het laatste scheidingsteken is de decimaal: 1.234,56 (NL) of 1,234.56 (EN)
+      if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else {
+        s = s.replace(/,/g, '');
+      }
     } else if (s.includes(',')) {
-      s = s.replace(',', '.');
+      // "42,000" is in het Engels een duizendtal, in het Nederlands een decimaal
+      if (lang === 'en' && /^\d{1,3}(,\d{3})+$/.test(s)) {
+        s = s.replace(/,/g, '');
+      } else {
+        s = s.replace(',', '.');
+      }
     } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
       // "3.500" is een duizendtal, geen decimaal getal
       s = s.replace(/\./g, '');
@@ -1000,7 +1254,7 @@
     if (oldHours <= 0 || newHours <= 0 || !workRate[key]) return;
     const monthly = workRate[key] * newHours;
     const shown = period === 'maand' ? monthly : monthly * 12;
-    $(incomeId(key)).value = String(Math.round(shown));
+    $(incomeId(key)).value = formatInput(Math.round(shown));
   }
 
   // ---------------- scenario's ----------------
@@ -1026,13 +1280,13 @@
 
         rows.push(
           '<tr' + (isCurrent ? ' class="current"' : '') + '>' +
-            '<td>Vader <b>' + dadHours + '</b> uur · Moeder <b>' + momHours + '</b> uur' +
-              (isCurrent ? '<span class="chip">huidig</span>' : '') + '</td>' +
-            '<td data-label="Netto salaris">' + euro.format(scenarioNet) + '</td>' +
-            '<td data-label="Opvangkosten">' + euro.format(totalCost) + '</td>' +
-            '<td data-label="Toeslag">' + euro.format(scenarioToeslag) + '</td>' +
-            '<td data-label="Netto te betalen opvang">' + euro.format(scenarioPay) + '</td>' +
-            '<td data-label="Netto over">' + euro.format(scenarioNet - scenarioPay) + '</td>' +
+            '<td>' + t('scenarioRow', { dad: t('father'), dh: dadHours, mom: t('mother'), mh: momHours }) +
+              (isCurrent ? '<span class="chip">' + t('current') + '</span>' : '') + '</td>' +
+            '<td data-label="' + t('netSalary') + '">' + euro.format(scenarioNet) + '</td>' +
+            '<td data-label="' + t('costsCol') + '">' + euro.format(totalCost) + '</td>' +
+            '<td data-label="' + t('allowanceLegend') + '">' + euro.format(scenarioToeslag) + '</td>' +
+            '<td data-label="' + t('netPay') + '">' + euro.format(scenarioPay) + '</td>' +
+            '<td data-label="' + t('netOver') + '">' + euro.format(scenarioNet - scenarioPay) + '</td>' +
           '</tr>'
         );
       }
@@ -1051,13 +1305,16 @@
 
       rows.splice(1, 0,
         '<tr class="papa-row">' +
-          '<td>Papadag ' + (papaIsDad ? 'vader' : 'moeder') + ' · ' +
-            numFmt.format(papa.hours) + ' uur · ' + numFmt.format(papa.pct) + '% doorbetaald</td>' +
-          '<td data-label="Netto salaris">' + euro.format(papaNet) + '</td>' +
-          '<td data-label="Opvangkosten">' + euro.format(totalCost) + '</td>' +
-          '<td data-label="Toeslag">' + euro.format(papaToeslag) + '</td>' +
-          '<td data-label="Netto te betalen opvang">' + euro.format(papaPay) + '</td>' +
-          '<td data-label="Netto over">' + euro.format(papaNet - papaPay) + '</td>' +
+          '<td>' + t('papaRow', {
+            parent: papaIsDad ? t('papaDadCap') : t('papaMomCap'),
+            hours: numFmt.format(papa.hours),
+            pct: numFmt.format(papa.pct)
+          }) + '</td>' +
+          '<td data-label="' + t('netSalary') + '">' + euro.format(papaNet) + '</td>' +
+          '<td data-label="' + t('costsCol') + '">' + euro.format(totalCost) + '</td>' +
+          '<td data-label="' + t('allowanceLegend') + '">' + euro.format(papaToeslag) + '</td>' +
+          '<td data-label="' + t('netPay') + '">' + euro.format(papaPay) + '</td>' +
+          '<td data-label="' + t('netOver') + '">' + euro.format(papaNet - papaPay) + '</td>' +
         '</tr>'
       );
     }
@@ -1092,8 +1349,8 @@
     // ---- result panel ----
     $('toeslag').textContent = euro.format(toeslag);
     $('toeslag-year').textContent = toeslag > 0
-      ? euro.format(toeslag * 12) + ' per jaar'
-      : 'Vul je gegevens in';
+      ? t('toeslagPerYear', { amount: euro.format(toeslag * 12) })
+      : t('emptyResult');
     $('total-cost').textContent = euro.format(totalCost);
     $('own-cost').textContent = euro.format(ownCost);
 
@@ -1105,7 +1362,7 @@
     $('year-income').textContent = euro.format(yearIncome);
     $('pct').textContent = pctFmt.format(pct);
 
-    $('c-hours').textContent = numFmt.format(countedHours) + ' uur';
+    $('c-hours').textContent = t('hoursShort', { n: numFmt.format(countedHours) });
     $('c-rate').textContent = euro.format(countedRate);
     $('c-base').textContent = euro.format(base);
     $('c-toeslag').textContent = euro.format(toeslag);
@@ -1114,41 +1371,32 @@
     // ---- warnings ----
     const warns = [];
     if (hours > MAX_HOURS_PER_MONTH) {
-      warns.push(
-        'Je hebt ' + numFmt.format(hours) + ' uur ingevuld. De toeslag wordt berekend over maximaal ' +
-        MAX_HOURS_PER_MONTH + ' uur per kind per maand; de kosten daarboven betaal je volledig zelf.'
-      );
+      warns.push(t('warnHours', { n: numFmt.format(hours), max: MAX_HOURS_PER_MONTH }));
     }
     if (rate > maxRate) {
-      warns.push(
-        'Je uurtarief (' + euro.format(rate) + ') ligt boven het maximum van ' + euro.format(maxRate) +
-        ' voor deze opvangsoort. Over het deel daarboven krijg je geen toeslag.'
-      );
+      warns.push(t('warnRate', { rate: euro.format(rate), max: euro.format(maxRate) }));
     }
     if (hours > 0 && rate > 0 && pct <= 0.365) {
-      warns.push('Bij dit inkomen geldt het laagste vergoedingspercentage van 36,5%.');
+      warns.push(t('warnLowest'));
     }
     $('warnings').innerHTML = warns.map(w => '<div class="warn">' + w + '</div>').join('');
 
     // ---- werkuren: arbeidseis + maandindruk, geen invloed op de hoogte ----
     const perMonth = h => Math.round(h * 52 / 12);
-    $('work-dad-month').textContent = dadWork > 0 ? '≈ ' + numFmt.format(perMonth(dadWork)) + ' p/m' : 'geen werk';
-    $('work-mom-month').textContent = momWork > 0 ? '≈ ' + numFmt.format(perMonth(momWork)) + ' p/m' : 'geen werk';
+    $('work-dad-month').textContent = dadWork > 0 ? t('perMonthShort', { n: numFmt.format(perMonth(dadWork)) }) : t('noWork');
+    $('work-mom-month').textContent = momWork > 0 ? t('perMonthShort', { n: numFmt.format(perMonth(momWork)) }) : t('noWork');
 
     const note = $('work-note');
     if (dadWork <= 0 || momWork <= 0) {
       note.className = 'note warn';
-      note.innerHTML = '<strong>Let op:</strong> bij 0 werkuren is niet voldaan aan de arbeidseis. ' +
-        'Dan bestaat er in principe geen recht op kinderopvangtoeslag, tenzij er sprake is van een studie of traject naar werk.';
+      note.innerHTML = t('workNoteWarn');
     } else {
       note.className = 'note';
-      note.innerHTML = 'De werkuren zelf bepalen sinds 2023 niet meer de hoogte van de toeslag. ' +
-        'Pas je ze aan, dan wordt het ingevulde salaris naar rato meegerekend. ' +
-        'Verder telt alleen het aantal opvanguren (max. 230 per maand); elke ouder moet werken of studeren.';
+      note.innerHTML = t('workNote');
     }
 
     // ---- max rate hint ----
-    $('max-rate-hint').textContent = 'max. ' + euro.format(maxRate) + ' per uur';
+    $('max-rate-hint').textContent = t('maxRateHint', { rate: euro.format(maxRate) });
 
     // ---- netto overzicht ----
     const grossDad = monthlyIncome('income-dad');
@@ -1182,16 +1430,14 @@
 
     const papaSummary = $('papa-summary');
     if (papaDays > 0 && papaHours > 0) {
-      papaSummary.innerHTML =
-        (papaIsDad ? 'Vader' : 'Moeder') +
-        ' werkt <strong>' + numFmt.format(papaHours) + ' uur</strong> per week. ' +
-        (papaDays === 1 ? 'De papadag wordt' : 'De papadagen worden') + ' voor <strong>' +
-        numFmt.format(papaPct) + '%</strong> doorbetaald: <strong>' + euro.format(papaSalary) +
-        '</strong> bruto per maand.';
+      papaSummary.innerHTML = t(papaDays === 1 ? 'papaSummary' : 'papaSummaryPlural', {
+        parent: t(papaIsDad ? 'father' : 'mother'),
+        hours: numFmt.format(papaHours),
+        pct: numFmt.format(papaPct),
+        salary: euro.format(papaSalary)
+      });
     } else {
-      papaSummary.textContent = papaDays > 0
-        ? 'Vul werkuren in om de papadag te berekenen.'
-        : 'Zet minimaal één dag per week in om de papadag te berekenen.';
+      papaSummary.textContent = papaDays > 0 ? t('papaNoHours') : t('papaNoDays');
     }
 
     // ---- alternatieven met minder werkuren ----
@@ -1209,6 +1455,36 @@
         hours: papaHours,
         salary: papaSalary
       }
+    });
+  }
+
+  // ---------------- taal toepassen ----------------
+  function applyLanguage() {
+    if (document.documentElement) document.documentElement.lang = lang;
+    document.title = t('docTitle');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    document.querySelectorAll('[data-label-key]').forEach(el => {
+      el.dataset.label = t(el.dataset.labelKey);
+    });
+
+    $('period-1').textContent = period === 'maand' ? t('grossPerMonth') : t('grossPerYear');
+    $('period-2').textContent = period === 'maand' ? t('grossPerMonthLong') : t('grossPerYearLong');
+
+    $('lang-switch').querySelectorAll('button').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+
+    // getallen in de notatie van de taal tonen; de waarde zelf blijft gelijk
+    ['income-dad', 'income-mom', 'hours', 'rate', 'work-dad', 'work-mom', 'papa-days', 'papa-pct'].forEach(id => {
+      const el = $(id);
+      const n = parseNum(el.value);
+      if (n > 0) el.value = formatInput(n);
     });
   }
 
@@ -1260,11 +1536,32 @@
 
     period = btn.dataset.period;
     $('period-toggle').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
-    $('period-1').textContent = period === 'maand' ? 'bruto p/m' : 'bruto p/j';
-    $('period-2').textContent = period === 'maand' ? 'bruto per maand' : 'bruto per jaar';
+    $('period-1').textContent = period === 'maand' ? t('grossPerMonth') : t('grossPerYear');
+    $('period-2').textContent = period === 'maand' ? t('grossPerMonthLong') : t('grossPerYearLong');
     calculate();
   });
 
+  $('lang-switch').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn || btn.dataset.lang === lang) return;
+
+    // eerst uitlezen met de huidige notatie, daarna pas van taal wisselen
+    const fields = ['income-dad', 'income-mom', 'hours', 'rate', 'work-dad', 'work-mom', 'papa-days', 'papa-pct'];
+    const numbers = {};
+    fields.forEach(id => { numbers[id] = parseNum($(id).value); });
+
+    lang = btn.dataset.lang;
+    try { localStorage.setItem('kot-lang', lang); } catch (err) { /* negeren */ }
+
+    rebuildFormatters();
+    fields.forEach(id => {
+      if (numbers[id] > 0) $(id).value = formatInput(numbers[id]);
+    });
+    applyLanguage();
+    calculate();
+  });
+
+  applyLanguage();
   calculate();
 </script>
 </body>
