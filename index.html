@@ -546,6 +546,178 @@
 
   .papa-summary strong { font-weight: 650; color: var(--accent); }
 
+  /* ---------- kalender ---------- */
+
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -4px 0 14px;
+  }
+
+  .cal-month {
+    font-size: 14.5px;
+    font-weight: 650;
+    text-transform: capitalize;
+  }
+
+  .cal-nav { display: flex; gap: 6px; }
+
+  .cal-nav button {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+
+  .cal-nav button:hover { border-color: #c9d2ea; background: #f7f9ff; }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .cal-dow {
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 650;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 2px;
+  }
+
+  .cal-cell {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+
+  .cal-cell:hover { border-color: #c9d2ea; }
+  .cal-cell.out { visibility: hidden; }
+
+  .cal-cell.daycare {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .cal-cell.papa {
+    background: #e9f8f0;
+    border-color: #bfe6cf;
+    color: #0d7a4c;
+    font-weight: 650;
+  }
+
+  .cal-cell.home { background: #f6f7fb; color: #9aa1b4; }
+
+  .cal-cell.today { box-shadow: inset 0 0 0 2px rgba(19, 26, 46, .3); }
+  .cal-cell.daycare.today { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px rgba(255, 255, 255, .4); }
+
+  .cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .cal-legend span { display: inline-flex; align-items: center; gap: 7px; }
+
+  .sw {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+
+  .sw.daycare { background: var(--accent); }
+  .sw.papa { background: #d6f2e3; border-color: #bfe6cf; }
+  .sw.home { background: #f0f2f8; border-color: #dfe3ef; }
+  .sw.leave-birth { background: #fff3cd; border-color: #ffd966; }
+  .sw.leave-parental { background: #d6e9f8; border-color: #a8d0e6; }
+
+  .cal-cell.leave-birth {
+    background: #fff3cd;
+    border-color: #ffd966;
+    color: #856404;
+    font-weight: 650;
+  }
+  .cal-cell.leave-parental {
+    background: #d6e9f8;
+    border-color: #a8d0e6;
+    color: #1b4f72;
+    font-weight: 650;
+  }
+
+  .cal-summary { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .cal-summary .muted { color: var(--muted); }
+
+  .cal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .cal-controls .field { margin: 0; width: 190px; }
+
+  .cal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .btn {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+
+  .btn:hover { background: #2740c4; border-color: #2740c4; }
+
+  .btn.ghost { background: #fff; color: var(--muted); border-color: var(--line); }
+  .btn.ghost:hover { color: var(--ink); border-color: #c9d2ea; background: #f9faff; }
+
+  .cal-applied { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--good); }
+  .cal-applied:empty { display: none; }
+
+  @media (max-width: 640px) {
+    .cal-cell { height: 38px; font-size: 12.5px; }
+    .cal-controls { flex-direction: column; align-items: stretch; }
+    .cal-controls .field { width: 100%; }
+    .cal-actions .btn { flex: 1; }
+  }
+
   .scenario-table tr.papa-row td { background: #f2faf6; }
   .scenario-table tr.papa-row td:first-child { color: var(--ink); }
 
@@ -796,6 +968,110 @@
     </div>
 
     <section class="card net-card">
+      <h2 data-i18n="calTitle">Kalender</h2>
+      <p class="table-intro" data-i18n="calIntro">
+        Klik op een werkdag om te wisselen: opvang → papadag → thuis. Met “Toepassen” zet je het aantal
+        opvanguren per maand en de papadagen per week in de berekening.
+      </p>
+
+      <div class="cal-head">
+        <div class="cal-month" id="cal-month"></div>
+        <div class="cal-nav">
+          <button type="button" id="cal-prev" data-i18n-aria="calPrev" aria-label="Vorige maand">‹</button>
+          <button type="button" id="cal-next" data-i18n-aria="calNext" aria-label="Volgende maand">›</button>
+        </div>
+      </div>
+
+      <div class="cal-grid" id="cal-grid"></div>
+
+      <div class="cal-legend">
+        <span><i class="sw daycare"></i><span data-i18n="calDaycare">Opvang</span></span>
+        <span><i class="sw papa"></i><span data-i18n="calPapa">Papadag</span></span>
+        <span><i class="sw home"></i><span data-i18n="calHome">Thuis</span></span>
+        <span><i class="sw leave-birth"></i><span data-i18n="calLeaveBirth">Geboorteverlof</span></span>
+        <span><i class="sw leave-parental"></i><span data-i18n="calLeaveParental">Ouderschapsverlof</span></span>
+      </div>
+
+      <!-- Child birth date & leave tracking -->
+      <div class="leave-panel" style="border: 1px solid var(--line); background: #fbfcff; border-radius: 14px; padding: 18px; margin: 18px 0 10px;">
+        <h3 style="margin: 0 0 4px; font-size: 14px; font-weight: 650;" data-i18n="leaveTitle">Verlof tracking</h3>
+        <p style="margin: 0 0 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted);" data-i18n="leaveCopy">Voer de geboortedatum in om verlofcontingenten te berekenen. Klik in de kalender op een papadag om verloftype te kiezen.</p>
+        <div class="leave-controls" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 14px;">
+          <div class="field" style="margin: 0; width: 200px;">
+            <label for="child-birth" class="label" data-i18n="childBirth">Geboortedatum kind</label>
+            <div class="input">
+              <input id="child-birth" type="date" autocomplete="off">
+            </div>
+          </div>
+          <div class="field" style="margin: 0; width: 200px;">
+            <label for="leave-parent" class="label" data-i18n="leaveParent">Verlof voor</label>
+            <div class="input select-wrap">
+              <select id="leave-parent">
+                <option value="dad" data-i18n="father">Vader</option>
+                <option value="mom" data-i18n="mother">Moeder</option>
+              </select>
+            </div>
+          </div>
+          <div class="leave-actions" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn" id="leave-calc" data-i18n="leaveCalc">Contingenten berekenen</button>
+            <button type="button" class="btn ghost" id="leave-clear" data-i18n="leaveClear">Verlof wissen</button>
+          </div>
+        </div>
+        <div class="leave-summary" id="leave-summary" style="font-size: 13px; line-height: 1.8; color: var(--ink);"></div>
+      </div>
+
+      <!-- Weekly pattern -->
+      <div class="pattern-panel" style="border: 1px solid var(--line); background: #fbfcff; border-radius: 14px; padding: 18px; margin: 18px 0 10px;">
+        <h3 style="margin: 0 0 4px; font-size: 14px; font-weight: 650;" data-i18n="patternTitle">Weekpatroon</h3>
+        <p style="margin: 0 0 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted);" data-i18n="patternCopy">Stel in wat er op elke werkdag gebeurt. Kies een startdatum en vul het jaar aan.</p>
+        <div class="pattern-days" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;"></div>
+        <div class="pattern-controls" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px;">
+          <div class="field" style="margin: 0; width: 200px;">
+            <label for="pattern-start" class="label" data-i18n="patternStart">Startdatum</label>
+            <div class="input">
+              <input id="pattern-start" type="date" autocomplete="off">
+            </div>
+          </div>
+          <div class="pattern-actions" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn" id="pattern-fill" data-i18n="patternFill">Jaar vullen</button>
+            <button type="button" class="btn ghost" id="pattern-clear" data-i18n="patternClear">Patroon wissen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Scenarios -->
+      <div class="scenario-panel" style="border: 1px solid var(--line); background: #fbfcff; border-radius: 14px; padding: 18px; margin: 18px 0 10px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+          <h3 style="margin: 0; font-size: 14px; font-weight: 650;" data-i18n="scenarioTitle">Opgeslagen scenario's</h3>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="scenario-name" placeholder="Naam scenario" style="width: 180px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit;">
+            <button type="button" class="btn" id="scenario-save" data-i18n="scenarioSave">Opslaan</button>
+          </div>
+        </div>
+        <p style="margin: 0 0 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted);" data-i18n="scenarioCopy">Sla weekpatronen op met berekening. Laad een scenario om het patroon en resultaten te zien.</p>
+        <div id="scenario-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+
+      <p class="cal-summary" id="cal-summary"></p>
+
+      <div class="cal-controls">
+        <div class="field">
+          <label for="cal-hours" data-i18n="calHoursPerDay">Uren per opvangdag</label>
+          <div class="input">
+            <input id="cal-hours" type="text" inputmode="decimal" value="11" autocomplete="off">
+            <span class="suffix" data-i18n="hoursSuffix">uur</span>
+          </div>
+        </div>
+        <div class="cal-actions">
+          <button type="button" class="btn" id="cal-apply" data-i18n="calApply">Toepassen op berekening</button>
+          <button type="button" class="btn ghost" id="cal-clear" data-i18n="calClear">Maand wissen</button>
+        </div>
+      </div>
+
+      <p class="cal-applied" id="cal-applied"></p>
+    </section>
+
+    <section class="card net-card">
       <h2 data-i18n="netOverview">Netto overzicht per maand</h2>
       <div class="table-wrap">
         <table class="net-table">
@@ -873,27 +1149,47 @@
           </p>
         </div>
 
-        <div class="papa-controls">
+        <div class="papa-controls" style="grid-template-columns: 1fr 1fr 1fr;">
+          <div class="field" style="grid-column: 1 / -1; margin-bottom: 8px;">
+            <span class="label" data-i18n="papadagBoth">Papadag per ouder</span>
+          </div>
+
           <div class="field">
-            <span class="label" data-i18n="papadagWho">Wie neemt de papadag?</span>
-            <div class="segmented" id="papa-parent">
-              <button type="button" class="active" data-parent="dad" data-i18n="father">Vader</button>
-              <button type="button" data-parent="mom" data-i18n="mother">Moeder</button>
+            <label for="papa-days-dad" class="label" data-i18n="father">Vader</label>
+            <div class="segmented" style="margin-top: 7px;">
+              <button type="button" class="active" data-days="0" data-parent="dad">0</button>
+              <button type="button" data-days="1" data-parent="dad">1</button>
+              <button type="button" data-days="2" data-parent="dad">2</button>
+              <button type="button" data-days="3" data-parent="dad">3</button>
+              <button type="button" data-days="4" data-parent="dad">4</button>
+            </div>
+            <div class="hint" style="margin-top: 4px;" data-i18n="papadagDaysHint">Dagen per week</div>
+          </div>
+
+          <div class="field">
+            <label for="papa-days-mom" class="label" data-i18n="mother">Moeder</label>
+            <div class="segmented" style="margin-top: 7px;">
+              <button type="button" class="active" data-days="0" data-parent="mom">0</button>
+              <button type="button" data-days="1" data-parent="mom">1</button>
+              <button type="button" data-days="2" data-parent="mom">2</button>
+              <button type="button" data-days="3" data-parent="mom">3</button>
+              <button type="button" data-days="4" data-parent="mom">4</button>
+            </div>
+            <div class="hint" style="margin-top: 4px;" data-i18n="papadagDaysHint">Dagen per week</div>
+          </div>
+
+          <div class="field">
+            <label for="papa-pct-dad" class="label" data-i18n="papadagPaid">Doorbetaald vader</label>
+            <div class="input">
+              <input id="papa-pct-dad" type="text" inputmode="decimal" value="70" autocomplete="off">
+              <span class="suffix">%</span>
             </div>
           </div>
 
           <div class="field">
-            <label for="papa-days" data-i18n="papadagDays">Dagen per week</label>
+            <label for="papa-pct-mom" class="label" data-i18n="papadagPaid">Doorbetaald moeder</label>
             <div class="input">
-              <input id="papa-days" type="text" inputmode="decimal" value="1" autocomplete="off">
-              <span class="suffix" data-i18n="daySuffix">dag</span>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="papa-pct" data-i18n="papadagPaid">Doorbetaald</label>
-            <div class="input">
-              <input id="papa-pct" type="text" inputmode="decimal" value="70" autocomplete="off">
+              <input id="papa-pct-mom" type="text" inputmode="decimal" value="70" autocomplete="off">
               <span class="suffix">%</span>
             </div>
           </div>
@@ -1039,10 +1335,64 @@
       papaNoDays: 'Zet minimaal één dag per week in om de papadag te berekenen.',
       scenarioRow: '{dad} <b>{dh}</b> uur · {mom} <b>{mh}</b> uur',
       papaRow: 'Papadag {parent} · {hours} uur · {pct}% doorbetaald',
+      papaRowParent: '{parent} {days} dag(en) {pct}%',
       papaDad: 'vader',
       papaMom: 'moeder',
-      papaDadCap: 'vader',
-      papaMomCap: 'moeder'
+      papaDadCap: 'Vader',
+      papaMomCap: 'Moeder',
+      papadagBoth: 'Papadag per ouder',
+      papadagDaysHint: 'Dagen per week',
+      papaOriginalGross: 'Origineel bruto: {amount}',
+      papaOriginalNet: 'Origineel netto: {amount}',
+      calTitle: 'Kalender',
+      calIntro: 'Klik op een werkdag om te wisselen: opvang → papadag → thuis. Met “Toepassen” zet je het aantal opvanguren per maand en de papadagen per week in de berekening.',
+      calPrev: 'Vorige maand',
+      calNext: 'Volgende maand',
+      calDaycare: 'Opvang',
+      calPapa: 'Papadag',
+      calHome: 'Thuis',
+      calHoursPerDay: 'Uren per opvangdag',
+      calApply: 'Toepassen op berekening',
+      calClear: 'Maand wissen',
+      calDows: ['ma', 'di', 'wo', 'do', 'vr'],
+      calSummary: '{daycare} opvangdagen · {papa} papadagen in <span class="muted">{month}</span>',
+      calAppliedHours: 'Toegepast: {hours} opvanguren per maand',
+      calAppliedDays: '{days} papadag(en) per week',
+      patternTitle: 'Weekpatroon',
+      patternCopy: 'Stel in wat er op elke werkdag gebeurt. Kies een startdatum en vul het jaar aan.',
+      patternStart: 'Startdatum',
+      patternFill: 'Jaar vullen',
+      patternClear: 'Patroon wissen',
+      patternNoStart: 'Kies eerst een startdatum.',
+      patternFilled: 'Jaar {year} gevuld volgens weekpatroon.',
+      calLeaveBirth: 'Geboorteverlof',
+      calLeaveParental: 'Ouderschapsverlof',
+      calLeaveSummary: 'Geboorteverlof: {birth} · Ouderschapsverlof: {parental}',
+      leaveTitle: 'Verlof tracking',
+      leaveCopy: 'Voer de geboortedatum in om verlofcontingenten te berekenen. Klik in de kalender op een papadag om verloftype te kiezen.',
+      childBirth: 'Geboortedatum kind',
+      leaveParent: 'Verlof voor',
+      leaveCalc: 'Contingenten berekenen',
+      leaveClear: 'Verlof wissen',
+      leaveNoBirth: 'Voer geboortedatum in om contingenten te zien.',
+      leaveFor: 'Verlof voor {parent}',
+      leaveBirthLabel: 'Geboorteverlof (5 wkn, 70%, 6 mnd)',
+      leaveParentalLabel: 'Ouderschapsverlof (9 wkn, 70%, 1 jaar)',
+      leaveRemaining: '{n} resterend',
+      leaveExhausted: 'opgebruikt',
+      leaveExpired: 'verlopen',
+      leaveValidUntil: 'geldig tot {date}',
+      scenarioTitle: 'Opgeslagen scenario\'s',
+      scenarioCopy: 'Sla weekpatronen op met berekening. Laad een scenario om het patroon en resultaten te zien.',
+      scenarioSave: 'Opslaan',
+      scenarioLoad: 'Laden',
+      scenarioDelete: 'Verwijderen',
+      scenarioEmpty: 'Geen scenario\'s opgeslagen.',
+      scenarioNoName: 'Geef een naam voor het scenario.',
+      scenarioConfirmDelete: 'Scenario "{name}" verwijderen?',
+      scenarioNoPattern: 'Geen patroon',
+      scenarioBirthDate: 'Geboorte: {date}',
+      scenarioResults: 'Toeslag: {toeslag} · Eigen bijdrage: {ownCost} · Netto over: {netOver}'
     },
     en: {
       docTitle: 'Childcare allowance calculator 2026',
@@ -1122,10 +1472,64 @@
       papaNoDays: 'Set at least one day per week to calculate the papadag.',
       scenarioRow: '{dad} <b>{dh}</b> hrs · {mom} <b>{mh}</b> hrs',
       papaRow: "{parent}'s papadag · {hours} hrs · {pct}% paid",
+      papaRowParent: '{parent} {days} day(s) {pct}%',
       papaDad: 'father',
       papaMom: 'mother',
       papaDadCap: 'Father',
-      papaMomCap: 'Mother'
+      papaMomCap: 'Mother',
+      papadagBoth: 'Papadag per parent',
+      papadagDaysHint: 'Days per week',
+      papaOriginalGross: 'Original gross: {amount}',
+      papaOriginalNet: 'Original net: {amount}',
+      calTitle: 'Calendar',
+      calIntro: 'Click a weekday to cycle: daycare → papadag → at home. With “Apply” you put the number of childcare hours per month and the papadag days per week into the calculation.',
+      calPrev: 'Previous month',
+      calNext: 'Next month',
+      calDaycare: 'Daycare',
+      calPapa: 'Papadag',
+      calHome: 'At home',
+      calHoursPerDay: 'Hours per daycare day',
+      calApply: 'Apply to calculation',
+      calClear: 'Clear month',
+      calDows: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      calSummary: '{daycare} daycare days · {papa} papadag days in <span class="muted">{month}</span>',
+      calAppliedHours: 'Applied: {hours} childcare hours per month',
+      calAppliedDays: '{days} papadag(s) per week',
+      patternTitle: 'Weekly pattern',
+      patternCopy: 'Set what happens on each weekday. Pick a start date and fill the year.',
+      patternStart: 'Start date',
+      patternFill: 'Fill year',
+      patternClear: 'Clear pattern',
+      patternNoStart: 'Please pick a start date first.',
+      patternFilled: 'Year {year} filled from weekly pattern.',
+      calLeaveBirth: 'Birth leave',
+      calLeaveParental: 'Parental leave',
+      calLeaveSummary: 'Birth leave: {birth} · Parental leave: {parental}',
+      leaveTitle: 'Leave tracking',
+      leaveCopy: 'Enter birth date to calculate leave entitlements. Click a papadag in the calendar to choose leave type.',
+      childBirth: "Child's birth date",
+      leaveParent: 'Leave for',
+      leaveCalc: 'Calculate entitlements',
+      leaveClear: 'Clear leave',
+      leaveNoBirth: 'Enter birth date to see entitlements.',
+      leaveFor: 'Leave for {parent}',
+      leaveBirthLabel: 'Birth leave (5 wks, 70%, 6 mo)',
+      leaveParentalLabel: 'Parental leave (9 wks, 70%, 1 yr)',
+      leaveRemaining: '{n} remaining',
+      leaveExhausted: 'used up',
+      leaveExpired: 'expired',
+      leaveValidUntil: 'valid until {date}',
+      scenarioTitle: 'Saved scenarios',
+      scenarioCopy: 'Save weekly patterns with calculations. Load a scenario to see the pattern and results.',
+      scenarioSave: 'Save',
+      scenarioLoad: 'Load',
+      scenarioDelete: 'Delete',
+      scenarioEmpty: 'No scenarios saved.',
+      scenarioNoName: 'Enter a name for the scenario.',
+      scenarioConfirmDelete: 'Delete scenario "{name}"?',
+      scenarioNoPattern: 'No pattern',
+      scenarioBirthDate: 'Birth: {date}',
+      scenarioResults: 'Allowance: {toeslag} · Own cost: {ownCost} · Net left: {netOver}'
     }
   };
 
@@ -1229,7 +1633,6 @@
 
   // ---------------- state ----------------
   let period = 'jaar';
-  let papaParent = 'dad';
 
   // Salaris per gewerkt uur (per maand), zodat het inkomen naar rato meeschaalt
   // met de werkuren. Wordt bijgewerkt zodra iemand zelf het salaris aanpast.
@@ -1292,24 +1695,27 @@
       }
     }
 
-    // papadag: één dag minder werken, salaris volgens het doorbetaalde percentage
-    if (papa && papa.days > 0 && papa.hours > 0) {
-      const papaIsDad = papa.parent === 'dad';
-      const otherHours = papaIsDad ? momNow : dadNow;
-      const otherSalary = Math.round(papaIsDad ? momMonthly : dadMonthly);
-      const jointIncome = (papa.salary + otherSalary) * 12;
-      const pct = otherHours > 0 ? percentageFor(jointIncome) : 0;
+    // papadag: beide ouders kunnen papadag hebben, berekend per ouder
+    if (papa && (papa.dadDays > 0 || papa.momDays > 0)) {
+      const dadSalary = papa.dadDays > 0 ? papa.dadSalary : Math.round((workRate.dad || 0) * dadNow);
+      const momSalary = papa.momDays > 0 ? papa.momSalary : Math.round((workRate.mom || 0) * momNow);
+      const dadHours = papa.dadDays > 0 ? papa.dadHours : Math.round(dadNow);
+      const momHours = papa.momDays > 0 ? papa.momHours : Math.round(momNow);
+      const jointIncome = (dadSalary + momSalary) * 12;
+      const pct = dadHours > 0 && momHours > 0 ? percentageFor(jointIncome) : 0;
       const papaToeslag = countedBase * pct;
       const papaPay = Math.max(totalCost - papaToeslag, 0);
-      const papaNet = netFromGross(papa.salary) + netFromGross(otherSalary);
+      const papaNet = netFromGross(dadSalary) + netFromGross(momSalary);
+
+      // Build label
+      const parts = [];
+      if (papa.dadDays > 0) parts.push(t('papaRowParent', { parent: t('papaDadCap'), days: papa.dadDays, pct: papa.dadPct }));
+      if (papa.momDays > 0) parts.push(t('papaRowParent', { parent: t('papaMomCap'), days: papa.momDays, pct: papa.momPct }));
+      const label = parts.join(' + ');
 
       rows.splice(1, 0,
         '<tr class="papa-row">' +
-          '<td>' + t('papaRow', {
-            parent: papaIsDad ? t('papaDadCap') : t('papaMomCap'),
-            hours: numFmt.format(papa.hours),
-            pct: numFmt.format(papa.pct)
-          }) + '</td>' +
+          '<td>' + label + '</td>' +
           '<td data-label="' + t('netSalary') + '">' + euro.format(papaNet) + '</td>' +
           '<td data-label="' + t('costsCol') + '">' + euro.format(totalCost) + '</td>' +
           '<td data-label="' + t('allowanceLegend') + '">' + euro.format(papaToeslag) + '</td>' +
@@ -1323,6 +1729,13 @@
   }
 
   // ---------------- render ----------------
+  // Aantal papadag-dagen van een ouder, uitgelezen uit de actieve "button.
+  function papaDaysFor(parent) {
+    const btn = document.querySelector('[data-parent="' + parent + '"][data-days].active');
+    if (!btn) return 0;
+    return Math.min(4, Math.max(0, parseInt(btn.dataset.days, 10) || 0));
+  }
+
   function calculate() {
     const dad = parseNum($('income-dad').value);
     const mom = parseNum($('income-mom').value);
@@ -1398,15 +1811,27 @@
     // ---- max rate hint ----
     $('max-rate-hint').textContent = t('maxRateHint', { rate: euro.format(maxRate) });
 
-    // ---- netto overzicht ----
+    // ---- netto overzicht (met papadag rekening houdend) ----
     const grossDad = monthlyIncome('income-dad');
     const grossMom = monthlyIncome('income-mom');
-    const netDad = netFromGross(grossDad);
-    const netMom = netFromGross(grossMom);
 
-    $('gross-dad').textContent = euro.format(grossDad);
-    $('gross-mom').textContent = euro.format(grossMom);
-    $('gross-total').textContent = euro.format(grossDad + grossMom);
+    // Papadag instellingen per ouder
+    const papaDaysDad = papaDaysFor('dad');
+    const papaDaysMom = papaDaysFor('mom');
+    const papaPctDad = Math.min(100, Math.max(0, parseNum($('papa-pct-dad').value)));
+    const papaPctMom = Math.min(100, Math.max(0, parseNum($('papa-pct-mom').value)));
+
+    // Bereken gereduceerd bruto salaris per ouder
+    // Alleen de papadag(en) worden voor het percentage betaald; andere dagen volledig
+    const grossDadAdj = Math.round(grossDad * (1 - (papaDaysDad / 5) * (1 - papaPctDad / 100)));
+    const grossMomAdj = Math.round(grossMom * (1 - (papaDaysMom / 5) * (1 - papaPctMom / 100)));
+
+    const netDad = netFromGross(grossDadAdj);
+    const netMom = netFromGross(grossMomAdj);
+
+    $('gross-dad').textContent = euro.format(grossDadAdj);
+    $('gross-mom').textContent = euro.format(grossMomAdj);
+    $('gross-total').textContent = euro.format(grossDadAdj + grossMomAdj);
 
     $('net-dad').textContent = euro.format(netDad);
     $('net-mom').textContent = euro.format(netMom);
@@ -1417,27 +1842,46 @@
     $('net-pay').textContent = euro.format(ownCost);
     $('net-over').textContent = euro.format(netDad + netMom - ownCost);
 
-    // ---- papadag ----
-    const papaDays = Math.min(4, Math.max(0, parseNum($('papa-days').value)));
-    const papaPct = Math.min(100, Math.max(0, parseNum($('papa-pct').value)));
-    const papaIsDad = papaParent === 'dad';
-    const papaBaseHours = papaIsDad ? dadWork : momWork;
-    const papaHours = Math.max(0, papaBaseHours * (1 - papaDays / 5));
-    // alleen de papadag(en) worden voor dat percentage betaald; de andere dagen volledig
-    const papaSalary = Math.round(
-      (papaIsDad ? grossDad : grossMom) * (1 - (papaDays / 5) * (1 - papaPct / 100))
-    );
-
-    const papaSummary = $('papa-summary');
-    if (papaDays > 0 && papaHours > 0) {
-      papaSummary.innerHTML = t(papaDays === 1 ? 'papaSummary' : 'papaSummaryPlural', {
-        parent: t(papaIsDad ? 'father' : 'mother'),
-        hours: numFmt.format(papaHours),
-        pct: numFmt.format(papaPct),
-        salary: euro.format(papaSalary)
-      });
+    // Toon origineel salaris als hint als papadag actief is
+    const grossDadOrig = monthlyIncome('income-dad');
+    const grossMomOrig = monthlyIncome('income-mom');
+    if (papaDaysDad > 0 || papaDaysMom > 0) {
+      $('gross-dad').title = t('papaOriginalGross', { amount: euro.format(grossDadOrig) });
+      $('gross-mom').title = t('papaOriginalGross', { amount: euro.format(grossMomOrig) });
+      $('net-dad').title = t('papaOriginalNet', { amount: euro.format(netFromGross(grossDadOrig)) });
+      $('net-mom').title = t('papaOriginalNet', { amount: euro.format(netFromGross(grossMomOrig)) });
     } else {
-      papaSummary.textContent = papaDays > 0 ? t('papaNoHours') : t('papaNoDays');
+      $('gross-dad').title = '';
+      $('gross-mom').title = '';
+      $('net-dad').title = '';
+      $('net-mom').title = '';
+    }
+
+    // ---- papadag samenvatting ----
+    const papaSummary = $('papa-summary');
+    const summaries = [];
+    if (papaDaysDad > 0 && dadWork > 0) {
+      const hoursDad = Math.max(0, dadWork * (1 - papaDaysDad / 5));
+      summaries.push(t(papaDaysDad === 1 ? 'papaSummary' : 'papaSummaryPlural', {
+        parent: t('father'),
+        hours: numFmt.format(hoursDad),
+        pct: numFmt.format(papaPctDad),
+        salary: euro.format(grossDadAdj)
+      }));
+    }
+    if (papaDaysMom > 0 && momWork > 0) {
+      const hoursMom = Math.max(0, momWork * (1 - papaDaysMom / 5));
+      summaries.push(t(papaDaysMom === 1 ? 'papaSummary' : 'papaSummaryPlural', {
+        parent: t('mother'),
+        hours: numFmt.format(hoursMom),
+        pct: numFmt.format(papaPctMom),
+        salary: euro.format(grossMomAdj)
+      }));
+    }
+    if (summaries.length > 0) {
+      papaSummary.innerHTML = summaries.join('<br>');
+    } else {
+      papaSummary.textContent = (papaDaysDad > 0 || papaDaysMom > 0) ? t('papaNoHours') : t('papaNoDays');
     }
 
     // ---- alternatieven met minder werkuren ----
@@ -1446,14 +1890,17 @@
       momNow: momWork,
       totalCost,
       countedBase: base,
-      dadMonthly: grossDad,
-      momMonthly: grossMom,
+      dadMonthly: grossDadOrig,
+      momMonthly: grossMomOrig,
       papa: {
-        parent: papaParent,
-        days: papaDays,
-        pct: papaPct,
-        hours: papaHours,
-        salary: papaSalary
+        dadDays: papaDaysDad,
+        dadPct: papaPctDad,
+        momDays: papaDaysMom,
+        momPct: papaPctMom,
+        dadHours: papaDaysDad > 0 ? Math.max(0, dadWork * (1 - papaDaysDad / 5)) : 0,
+        momHours: papaDaysMom > 0 ? Math.max(0, momWork * (1 - papaDaysMom / 5)) : 0,
+        dadSalary: grossDadAdj,
+        momSalary: grossMomAdj
       }
     });
   }
@@ -1481,12 +1928,595 @@
     });
 
     // getallen in de notatie van de taal tonen; de waarde zelf blijft gelijk
-    ['income-dad', 'income-mom', 'hours', 'rate', 'work-dad', 'work-mom', 'papa-days', 'papa-pct'].forEach(id => {
+    ['income-dad', 'income-mom', 'hours', 'rate', 'work-dad', 'work-mom', 'papa-pct-dad', 'papa-pct-mom'].forEach(id => {
       const el = $(id);
       const n = parseNum(el.value);
       if (n > 0) el.value = formatInput(n);
     });
+
+    calRender();
+    patternRender();
   }
+
+  // ---------------- kalender ----------------
+  // calState stores: { 'YYYY-MM-DD': 'daycare'|'papa'|'home' }
+  // Leave type is computed automatically from birth date
+  const calState = {};
+  const MARK_CYCLE = ['', 'daycare', 'papa', 'home'];
+  let calYear = new Date().getFullYear();
+  let calMonth = new Date().getMonth();
+
+  function dayKey(y, m, d) {
+    return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  function calMonthKey(y, m) { return y + '-' + String(m + 1).padStart(2, '0'); }
+  function calMonthLabel() {
+    return new Intl.DateTimeFormat(lang === 'nl' ? 'nl-NL' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(calYear, calMonth, 1));
+  }
+
+  // Determine leave type for a given date based on child's birth date
+  function getLeaveType(dateKey) {
+    const birthInput = $('child-birth');
+    if (!birthInput.value) return '';
+
+    const birth = new Date(birthInput.value + 'T00:00:00');
+    const date = new Date(dateKey + 'T00:00:00');
+
+    const diffMonths = (date.getFullYear() - birth.getFullYear()) * 12 + (date.getMonth() - birth.getMonth());
+
+    if (diffMonths < 0) return ''; // Before birth
+    if (diffMonths < 6) return 'leave-birth';      // Within 6 months: geboorteverlof
+    if (diffMonths < 12) return 'leave-parental';  // 6-12 months: ouderschapsverlof
+    return ''; // After 1 year: regular papadag
+  }
+
+  function getCellType(key) {
+    const s = calState[key];
+    return s || '';
+  }
+
+  function setCellType(key, type) {
+    if (!type) delete calState[key];
+    else calState[key] = type;
+  }
+
+  function calCounts() {
+    const mk = calMonthKey(calYear, calMonth);
+    let daycare = 0, papa = 0, leaveBirth = 0, leaveParental = 0;
+    for (const k in calState) {
+      if (!k.startsWith(mk)) continue;
+      const type = getCellType(k);
+      if (type === 'daycare') daycare++;
+      else if (type === 'papa') {
+        papa++;
+        const leave = getLeaveType(k);
+        if (leave === 'leave-birth') leaveBirth++;
+        else if (leave === 'leave-parental') leaveParental++;
+      }
+    }
+    return { daycare, papa, leaveBirth, leaveParental };
+  }
+
+  function calCycle(key, cell) {
+    const cur = getCellType(key);
+    const idx = MARK_CYCLE.indexOf(cur);
+    const nextType = MARK_CYCLE[(idx + 1) % MARK_CYCLE.length];
+
+    setCellType(key, nextType);
+    cell.classList.remove('daycare', 'papa', 'home', 'leave-birth', 'leave-parental');
+    if (nextType) cell.classList.add(nextType);
+
+    // Auto-assign leave class for papa days
+    if (nextType === 'papa') {
+      const leave = getLeaveType(key);
+      if (leave) cell.classList.add(leave);
+    }
+
+    calSummary();
+    updateLeaveSummary();
+  }
+
+  function calSummary() {
+    const { daycare, papa, leaveBirth, leaveParental } = calCounts();
+    const month = new Intl.DateTimeFormat(lang === 'nl' ? 'nl-NL' : 'en-GB', { month: 'long' }).format(new Date(calYear, calMonth, 1));
+    let html = t('calSummary', { daycare: numFmt.format(daycare), papa: numFmt.format(papa), month });
+    if (leaveBirth > 0 || leaveParental > 0) {
+      html += ' · ' + t('calLeaveSummary', { birth: numFmt.format(leaveBirth), parental: numFmt.format(leaveParental) });
+    }
+    $('cal-summary').innerHTML = html + ' ';
+  }
+
+  function calRender() {
+    $('cal-month').textContent = calMonthLabel();
+    $('cal-prev').setAttribute('aria-label', t('calPrev'));
+    $('cal-next').setAttribute('aria-label', t('calNext'));
+
+    const grid = $('cal-grid');
+    grid.innerHTML = '';
+    const dows = t('calDows');
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement('div');
+      h.className = 'cal-dow';
+      h.textContent = dows[i];
+      grid.appendChild(h);
+    }
+
+    const today = new Date();
+    const first = new Date(calYear, calMonth, 1);
+    const firstDow = first.getDay();
+    const mondayOffset = (firstDow + 6) % 7;
+    let d = new Date(calYear, calMonth, 1 - mondayOffset);
+    const endDate = new Date(calYear, calMonth + 1, 1);
+    let seen = false;
+
+    for (let row = 0; row < 6; row++) {
+      let anyMonth = false;
+      for (let c = 0; c < 5; c++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cal-cell';
+        const y = d.getFullYear(), m = d.getMonth(), dd = d.getDate();
+        if (y === calYear && m === calMonth) {
+          anyMonth = true;
+          const key = dayKey(y, m, dd);
+          cell.textContent = dd;
+          const type = getCellType(key);
+          if (type) cell.classList.add(type);
+          // Auto-assign leave class for papa days
+          if (type === 'papa') {
+            const leave = getLeaveType(key);
+            if (leave) cell.classList.add(leave);
+          }
+          if (y === today.getFullYear() && m === today.getMonth() && dd === today.getDate()) cell.classList.add('today');
+          cell.dataset.date = key;
+          cell.addEventListener('click', () => calCycle(key, cell));
+        } else {
+          cell.classList.add('out');
+        }
+        grid.appendChild(cell);
+        d.setDate(dd + 1);
+        while (d.getDay() === 0 || d.getDay() === 6) {
+          d.setDate(d.getDate() + 1);
+        }
+      }
+      if (anyMonth) seen = true;
+      if (seen && d.getTime() >= endDate.getTime()) break;
+    }
+    calSummary();
+  }
+
+  // Leave entitlement calculation
+  function calcLeaveEntitlements(birthDate, parent) {
+    if (!birthDate) return { birth: { total: 25, used: 0, remaining: 25, expiry: null }, parental: { total: 45, used: 0, remaining: 45, expiry: null } };
+
+    const birth = new Date(birthDate + 'T00:00:00');
+    const now = new Date();
+
+    // Geboorteverlof: 5 weeks = 25 working days, within 6 months
+    const birthExpiry = new Date(birth);
+    birthExpiry.setMonth(birthExpiry.getMonth() + 6);
+
+    // Ouderschapsverlof: 9 weeks = 45 working days, within 1 year
+    const parentalExpiry = new Date(birth);
+    parentalExpiry.setFullYear(parentalExpiry.getFullYear() + 1);
+
+    // Count used days from calState - automatically determined by date
+    let usedBirth = 0, usedParental = 0;
+    for (const k in calState) {
+      const type = getCellType(k);
+      if (type === 'papa') {
+        const leave = getLeaveType(k);
+        if (leave === 'leave-birth') usedBirth++;
+        else if (leave === 'leave-parental') usedParental++;
+      }
+    }
+
+    return {
+      birth: { total: 25, used: usedBirth, remaining: Math.max(0, 25 - usedBirth), expiry: birthExpiry },
+      parental: { total: 45, used: usedParental, remaining: Math.max(0, 45 - usedParental), expiry: parentalExpiry }
+    };
+  }
+
+  function updateLeaveSummary() {
+    const birthInput = $('child-birth');
+    const parentSelect = $('leave-parent');
+    if (!birthInput.value) {
+      $('leave-summary').innerHTML = '<span style="color: var(--muted);" data-i18n="leaveNoBirth">Voer geboortedatum in om contingenten te zien.</span>';
+      return;
+    }
+
+    const ent = calcLeaveEntitlements(birthInput.value, parentSelect.value);
+    const birth = ent.birth;
+    const parental = ent.parental;
+    const parentLabel = parentSelect.value === 'dad' ? t('father') : t('mother');
+
+    const isBirthExpired = birth.expiry && new Date() > birth.expiry;
+    const isParentalExpired = parental.expiry && new Date() > parental.expiry;
+
+    $('leave-summary').innerHTML =
+      '<strong>' + t('leaveFor', { parent: parentLabel }) + '</strong><br>' +
+      '<span class="sw leave-birth" style="margin-right: 7px;"></span>' +
+      t('leaveBirthLabel') + ': <strong>' + birth.used + ' / ' + birth.total + '</strong> dagen' +
+      (birth.remaining > 0 ? ' (' + t('leaveRemaining', { n: birth.remaining }) + ')' : ' (' + t('leaveExhausted') + ')') +
+      (isBirthExpired ? ' <span style="color: #c00;">(' + t('leaveExpired') + ')</span>' : '') +
+      (birth.expiry ? ' · ' + t('leaveValidUntil', { date: birth.expiry.toLocaleDateString('nl-NL') }) : '') +
+      '<br>' +
+      '<span class="sw leave-parental" style="margin-right: 7px;"></span>' +
+      t('leaveParentalLabel') + ': <strong>' + parental.used + ' / ' + parental.total + '</strong> dagen' +
+      (parental.remaining > 0 ? ' (' + t('leaveRemaining', { n: parental.remaining }) + ')' : ' (' + t('leaveExhausted') + ')') +
+      (isParentalExpired ? ' <span style="color: #c00;">(' + t('leaveExpired') + ')</span>' : '') +
+      (parental.expiry ? ' · ' + t('leaveValidUntil', { date: parental.expiry.toLocaleDateString('nl-NL') }) : '');
+  }
+
+  $('cal-prev').addEventListener('click', () => {
+    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+    calRender();
+  });
+  $('cal-next').addEventListener('click', () => {
+    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+    calRender();
+  });
+
+  $('cal-apply').addEventListener('click', () => {
+    const { daycare, papa } = calCounts();
+    const hpd = parseNum($('cal-hours').value) || 8;
+    const monthlyHours = Math.round(daycare * hpd);
+    $('hours').value = formatInput(monthlyHours);
+
+    const target = Math.min(4, Math.max(0, papa));
+    ['dad', 'mom'].forEach(parent => {
+      document.querySelectorAll('[data-parent="' + parent + '"][data-days]').forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.days, 10) === target);
+      });
+    });
+
+    calculate();
+    let msg = t('calAppliedHours', { hours: numFmt.format(monthlyHours) });
+    if (papa > 0) msg += ' · ' + t('calAppliedDays', { days: numFmt.format(papa) });
+    $('cal-applied').textContent = msg + ' · ' + calMonthLabel();
+  });
+
+  $('cal-clear').addEventListener('click', () => {
+    const mk = calMonthKey(calYear, calMonth);
+    for (const k in calState) if (k.startsWith(mk)) delete calState[k];
+    calRender();
+    updateLeaveSummary();
+  });
+
+  // Leave panel events
+  $('child-birth').addEventListener('change', () => {
+    updateLeaveSummary();
+    calRender(); // re-render to show leave expiry highlighting if needed
+  });
+  $('leave-parent').addEventListener('change', updateLeaveSummary);
+  $('leave-calc').addEventListener('click', updateLeaveSummary);
+  $('leave-clear').addEventListener('click', () => {
+    for (const k in calState) {
+      const s = getCellState(k);
+      if (s.type === 'papa' && s.leave) {
+        setCellState(k, 'papa', '');
+      }
+    }
+    calRender();
+    updateLeaveSummary();
+  });
+
+  // ---------------- Scenario Management ----------------
+  let scenarios = {};
+  try {
+    const saved = localStorage.getItem('kot-scenarios');
+    if (saved) scenarios = JSON.parse(saved);
+  } catch (e) { /* ignore */ }
+
+  function saveScenarios() {
+    try { localStorage.setItem('kot-scenarios', JSON.stringify(scenarios)); } catch (e) {}
+  }
+
+  function getCurrentScenarioData() {
+    return {
+      patternState: [...patternState],
+      patternStart: $('pattern-start').value,
+      childBirth: $('child-birth').value,
+      leaveParent: $('leave-parent').value,
+      calHours: $('cal-hours').value,
+      papaDaysDad: $('papa-days-dad') ? document.querySelector('[data-parent="dad"][data-days].active')?.dataset.days || '0' : '0',
+      papaDaysMom: $('papa-days-mom') ? document.querySelector('[data-parent="mom"][data-days].active')?.dataset.days || '0' : '0',
+      papaPctDad: $('papa-pct-dad').value,
+      papaPctMom: $('papa-pct-mom').value,
+      // Inputs
+      incomeDad: $('income-dad').value,
+      incomeMom: $('income-mom').value,
+      workDad: $('work-dad').value,
+      workMom: $('work-mom').value,
+      careType: $('care-type').value,
+      hours: $('hours').value,
+      rate: $('rate').value,
+      period: period,
+      // Calculated results
+      results: getCalcResults()
+    };
+  }
+
+  function getCalcResults() {
+    // Trigger calculate to update internal state, then read results
+    const dad = parseNum($('income-dad').value);
+    const mom = parseNum($('income-mom').value);
+    const careType = $('care-type').value;
+    const hours = parseNum($('hours').value);
+    const rate = parseNum($('rate').value);
+    const dadWork = parseNum($('work-dad').value);
+    const momWork = parseNum($('work-mom').value);
+    const factor = period === 'maand' ? 12 : 1;
+    const yearIncome = (dad + mom) * factor;
+    const maxRate = MAX_RATE[careType];
+    const pct = percentageFor(yearIncome);
+    const countedHours = Math.min(hours, MAX_HOURS_PER_MONTH);
+    const countedRate = Math.min(rate, maxRate);
+    const base = countedHours * countedRate;
+    const totalCost = hours * rate;
+    const toeslag = base * pct;
+    const ownCost = Math.max(totalCost - toeslag, 0);
+
+    const papaDaysDad = document.querySelector('[data-parent="dad"][data-days].active')?.dataset.days || '0';
+    const papaDaysMom = document.querySelector('[data-parent="mom"][data-days].active')?.dataset.days || '0';
+    const papaPctDad = parseNum($('papa-pct-dad').value);
+    const papaPctMom = parseNum($('papa-pct-mom').value);
+    const grossDad = monthlyIncome('income-dad');
+    const grossMom = monthlyIncome('income-mom');
+    const grossDadAdj = Math.round(grossDad * (1 - (papaDaysDad / 5) * (1 - papaPctDad / 100)));
+    const grossMomAdj = Math.round(grossMom * (1 - (papaDaysMom / 5) * (1 - papaPctMom / 100)));
+    const netDad = netFromGross(grossDadAdj);
+    const netMom = netFromGross(grossMomAdj);
+
+    return {
+      toeslag: toeslag,
+      ownCost: ownCost,
+      totalCost: totalCost,
+      netDad: netDad,
+      netMom: netMom,
+      netTotal: netDad + netMom,
+      netOver: netDad + netMom - ownCost,
+      grossDad: grossDadAdj,
+      grossMom: grossMomAdj,
+      pct: pct,
+      yearIncome: yearIncome
+    };
+  }
+
+  function renderScenarioList() {
+    const container = $('scenario-list');
+    container.innerHTML = '';
+    const names = Object.keys(scenarios);
+    if (names.length === 0) {
+      container.innerHTML = '<div style="color: var(--muted); font-size: 13px; padding: 8px;" data-i18n="scenarioEmpty">Geen scenario\'s opgeslagen.</div>';
+      return;
+    }
+    names.forEach(name => {
+      const s = scenarios[name];
+      const r = s.results || {};
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.alignItems = 'center';
+      row.style.gap = '12px';
+      row.style.padding = '10px 12px';
+      row.style.background = '#fff';
+      row.style.border = '1px solid var(--line)';
+      row.style.borderRadius = '10px';
+      row.style.flexWrap = 'wrap';
+
+      const patternDesc = (s.patternState || []).map((v, i) => v ? t('calDows')[i].substring(0,2)+':'+v.substring(0,1) : '').filter(x=>x).join(', ');
+
+      row.innerHTML =
+        '<div style="flex: 1; min-width: 200px;">' +
+          '<div style="font-weight: 600;">' + name + '</div>' +
+          '<div style="font-size: 12px; color: var(--muted);">' +
+            (patternDesc ? patternDesc : t('scenarioNoPattern')) +
+            (s.childBirth ? ' · ' + t('scenarioBirthDate', { date: s.childBirth }) : '') +
+            ' · ' + t('scenarioResults', { toeslag: euro.format(r.toeslag || 0), ownCost: euro.format(r.ownCost || 0), netOver: euro.format(r.netOver || 0) }) +
+          '</div>' +
+        '</div>' +
+        '<div style="display: flex; gap: 6px;">' +
+          '<button type="button" class="btn" data-action="load" data-name="' + name + '" style="padding: 6px 12px; font-size: 12px;">' + t('scenarioLoad') + '</button>' +
+          '<button type="button" class="btn ghost" data-action="delete" data-name="' + name + '" style="padding: 6px 12px; font-size: 12px;">' + t('scenarioDelete') + '</button>' +
+        '</div>';
+      container.appendChild(row);
+    });
+
+    // Event listeners for load/delete
+    container.querySelectorAll('[data-action="load"]').forEach(btn => {
+      btn.addEventListener('click', () => loadScenario(btn.dataset.name));
+    });
+    container.querySelectorAll('[data-action="delete"]').forEach(btn => {
+      btn.addEventListener('click', () => deleteScenario(btn.dataset.name));
+    });
+  }
+
+  function loadScenario(name) {
+    const s = scenarios[name];
+    if (!s) return;
+
+    // Restore pattern
+    patternState = [...(s.patternState || ['', '', '', '', ''])];
+    patternRender();
+
+    // Restore pattern start date
+    if (s.patternStart) $('pattern-start').value = s.patternStart;
+
+    // Restore leave settings
+    if (s.childBirth) $('child-birth').value = s.childBirth;
+    if (s.leaveParent) $('leave-parent').value = s.leaveParent;
+
+    // Restore cal hours
+    if (s.calHours) $('cal-hours').value = s.calHours;
+
+    // Restore papa days
+    if (s.papaDaysDad !== undefined) {
+      document.querySelectorAll('[data-parent="dad"][data-days]').forEach(b => {
+        b.classList.toggle('active', b.dataset.days === String(s.papaDaysDad));
+      });
+    }
+    if (s.papaDaysMom !== undefined) {
+      document.querySelectorAll('[data-parent="mom"][data-days]').forEach(b => {
+        b.classList.toggle('active', b.dataset.days === String(s.papaDaysMom));
+      });
+    }
+
+    // Restore papa percentages
+    if (s.papaPctDad) $('papa-pct-dad').value = s.papaPctDad;
+    if (s.papaPctMom) $('papa-pct-mom').value = s.papaPctMom;
+
+    // Restore main inputs
+    if (s.incomeDad) $('income-dad').value = s.incomeDad;
+    if (s.incomeMom) $('income-mom').value = s.incomeMom;
+    if (s.workDad) $('work-dad').value = s.workDad;
+    if (s.workMom) $('work-mom').value = s.workMom;
+    if (s.careType) $('care-type').value = s.careType;
+    if (s.hours) $('hours').value = s.hours;
+    if (s.rate) $('rate').value = s.rate;
+    if (s.period) {
+      period = s.period;
+      document.querySelectorAll('#period-toggle button').forEach(b => b.classList.toggle('active', b.dataset.period === period));
+      $('period-1').textContent = period === 'maand' ? t('grossPerMonth') : t('grossPerYear');
+      $('period-2').textContent = period === 'maand' ? t('grossPerMonthLong') : t('grossPerYearLong');
+    }
+
+    // Re-sync rates
+    syncRate('dad');
+    syncRate('mom');
+    lastWork.dad = parseNum($('work-dad').value);
+    lastWork.mom = parseNum($('work-mom').value);
+
+    // Fill calendar from pattern
+    patternFill();
+
+    // Recalculate
+    calculate();
+    calRender();
+    updateLeaveSummary();
+  }
+
+  function deleteScenario(name) {
+    if (confirm(t('scenarioConfirmDelete', { name: name }))) {
+      delete scenarios[name];
+      saveScenarios();
+      renderScenarioList();
+    }
+  }
+
+  $('scenario-save').addEventListener('click', () => {
+    const name = $('scenario-name').value.trim();
+    if (!name) {
+      alert(t('scenarioNoName'));
+      return;
+    }
+    scenarios[name] = getCurrentScenarioData();
+    saveScenarios();
+    $('scenario-name').value = '';
+    renderScenarioList();
+  });
+
+  // Initial render
+  renderScenarioList();
+
+  // ---------------- weekpatroon ----------------
+  const PATTERN_CYCLE = ['', 'daycare', 'papa', 'home'];
+  let patternState = ['', '', '', '', '']; // Mon-Fri
+
+  function patternRender() {
+    const container = document.querySelector('.pattern-days');
+    if (!container) return;
+    const dows = t('calDows');
+    container.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      const wrap = document.createElement('div');
+      wrap.style.display = 'flex';
+      wrap.style.flexDirection = 'column';
+      wrap.style.gap = '4px';
+      wrap.style.minWidth = '70px';
+
+      const label = document.createElement('div');
+      label.style.fontSize = '10.5px';
+      label.style.fontWeight = '650';
+      label.style.letterSpacing = '.08em';
+      label.style.textTransform = 'uppercase';
+      label.style.color = 'var(--muted)';
+      label.textContent = dows[i];
+      wrap.appendChild(label);
+
+      const seg = document.createElement('div');
+      seg.className = 'segmented';
+      seg.style.flex = '1';
+      for (let j = 0; j < PATTERN_CYCLE.length; j++) {
+        const val = PATTERN_CYCLE[j];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.dow = i;
+        btn.dataset.val = val;
+        btn.textContent = val === '' ? '—' : (val === 'daycare' ? t('calDaycare') : val === 'papa' ? t('calPapa') : t('calHome'));
+        if (patternState[i] === val) btn.classList.add('active');
+        btn.addEventListener('click', () => patternCycle(i, val, btn));
+        seg.appendChild(btn);
+      }
+      wrap.appendChild(seg);
+      container.appendChild(wrap);
+    }
+  }
+
+  function patternCycle(dow, val, btn) {
+    patternState[dow] = val;
+    // update buttons
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  }
+
+  function patternFill() {
+    const startInput = $('pattern-start');
+    if (!startInput.value) {
+      alert(t('patternNoStart'));
+      return;
+    }
+    const start = new Date(startInput.value + 'T00:00:00');
+    const endOfYear = new Date(start.getFullYear(), 11, 31);
+
+    // Clear existing pattern from start date onwards
+    for (const k in calState) {
+      const d = new Date(k + 'T00:00:00');
+      if (d >= start && d <= endOfYear) {
+        delete calState[k];
+      }
+    }
+
+    // Fill from start to end of year
+    const current = new Date(start);
+    while (current <= endOfYear) {
+      const dow = current.getDay(); // 0=Sun, 1=Mon, ..., 6=Sat
+      if (dow >= 1 && dow <= 5) { // Mon-Fri
+        const patternVal = patternState[dow - 1];
+        if (patternVal) {
+          calState[dayKey(current.getFullYear(), current.getMonth(), current.getDate())] = patternVal;
+        }
+      }
+      current.setDate(current.getDate() + 1);
+    }
+
+    calRender();
+    $('cal-applied').textContent = t('patternFilled', { year: start.getFullYear() });
+    console.log('Pattern filled for year', start.getFullYear(), '- calState keys:', Object.keys(calState).filter(k => k.startsWith(start.getFullYear())).length);
+  }
+
+  function patternClear() {
+    patternState = ['', '', '', '', ''];
+    patternRender();
+  }
+
+  $('pattern-fill').addEventListener('click', patternFill);
+  $('pattern-clear').addEventListener('click', patternClear);
+
+  // Set default start date to today
+  const todayStr = new Date().toISOString().split('T')[0];
+  $('pattern-start').value = todayStr;
+
+  // Initialize pattern render
+  patternRender();
 
   // ---------------- events ----------------
   function onFieldChange(e) {
@@ -1515,12 +2545,20 @@
   syncRate('dad');
   syncRate('mom');
 
-  $('papa-parent').addEventListener('click', e => {
-    const btn = e.target.closest('button');
-    if (!btn || btn.dataset.parent === papaParent) return;
-    papaParent = btn.dataset.parent;
-    $('papa-parent').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
-    calculate();
+  // Papadag segmented buttons voor vader
+  document.querySelectorAll('[data-parent="dad"][data-days]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-parent="dad"][data-days]').forEach(b => b.classList.toggle('active', b === btn));
+      calculate();
+    });
+  });
+
+  // Papadag segmented buttons voor moeder
+  document.querySelectorAll('[data-parent="mom"][data-days]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-parent="mom"][data-days]').forEach(b => b.classList.toggle('active', b === btn));
+      calculate();
+    });
   });
 
   $('period-toggle').addEventListener('click', e => {
@@ -1546,7 +2584,7 @@
     if (!btn || btn.dataset.lang === lang) return;
 
     // eerst uitlezen met de huidige notatie, daarna pas van taal wisselen
-    const fields = ['income-dad', 'income-mom', 'hours', 'rate', 'work-dad', 'work-mom', 'papa-days', 'papa-pct'];
+    const fields = ['income-dad', 'income-mom', 'hours', 'rate', 'work-dad', 'work-mom', 'papa-pct-dad', 'papa-pct-mom'];
     const numbers = {};
     fields.forEach(id => { numbers[id] = parseNum($(id).value); });
 

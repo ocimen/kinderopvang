@@ -60,6 +60,18 @@ State and money flow:
   percentage and the net salary, keeps costs unchanged, and is hidden when `days = 0` or the
   resulting hours are 0. Days are clamped to 0–4, percentage to 0–100. The papadag never alters
   the main result or the net overview; it is a what-if only.
+- Calendar (`calState`, `calRender`, `calCycle`, `calCounts`, `calApply/calClear`): a month grid
+  showing only weekdays (Mon–Fri) with ‹ › navigation, defaulting to the current month. Clicking a
+  weekday cycles none → daycare → papadag → home (`.daycare` / `.papa` / `.home` styles). Day marks
+  are stored per ISO date in `calState` — `'YYYY-MM-DD'` → `'daycare' | 'papa' | 'home'`. "Apply"
+  (`#cal-apply`) counts the marked daycare days in the visible month, multiplies by `#cal-hours`
+  (default 8) and writes that into `#hours`; the counted papadag days are written into
+  `#papa-days`. It then calls `calculate()`, so the calendar drives the numbers. "Clear month"
+  (`#cal-clear`) deletes the marks for the visible month. `calRender()` re-renders the grid and is
+  called from `applyLanguage()` so the month label and weekday header follow the language. The grid
+  loop starts at the Monday of the week containing the 1st and keeps rendering until the pointer
+  passes the end of the month (do not break on a fully-blank *leading* week, e.g. months starting
+  on a Sunday).
 - `parseNum` accepts both Dutch and English input: comma decimals, `.`/`,` thousands separators,
   `€` and spaces. A lone comma is a decimal, unless the value looks like English grouping
   (`42,000` → 42000) while the page is in English.
