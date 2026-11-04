@@ -20,9 +20,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 Keep entries short enough to scan. Link to `AGENTS.md` for domain rules and implementation details
 instead of repeating them here.
 
-## [Unreleased] — 2026-11-04
+## 2026-11-04 · Tabbed redesign and leave planning
 
-**Status:** uncommitted working tree · **Tool:** not recorded
+`2a4fb13` · **Tool:** not recorded for the app changes; DeepSeek V4.1 Flash Free (OpenCode) for this
+changelog
 
 **Why:** The calculator had grown into one long page where inputs, planning and results competed
 for attention. This pass makes the page easier to navigate, keeps the monthly outcome visible while
@@ -54,8 +55,9 @@ editing, and treats leave around a birth date as part of planning instead of a m
 
 - Months starting on a Sunday no longer render a fully blank leading week row in the calendar.
 
-**Verification:** not recorded for this working-tree state. Before committing, run the syntax check,
-the default-number spot check and the 500px/1200px screenshots described in `AGENTS.md`.
+**Verification:** `node --check` on the inline script passed. Headless Chrome at 1200×1500 rendered
+the expected defaults: toeslag € 968,85, own contribution € 261,86, net over € 4.957,15. Not
+re-checked in this pass: the 500px mobile layout and the forced-English render.
 
 ## 2026-11-03 · Weekly pattern, leave tracking and saved scenarios
 
