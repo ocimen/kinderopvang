@@ -9,6 +9,9 @@ alternatives (including a **papadag** what-if).
 No build step, no dependencies, no framework, no tracking: one `index.html` with inline CSS and
 vanilla JavaScript. Everything runs locally in the browser — no data ever leaves the machine.
 
+![Screenshot of the calculator: inputs on the left, the monthly outcome card on the right, with a
+sticky result bar showing allowance, own contribution and net result.](docs/screenshot.png)
+
 ## Features
 
 - **Rekenen (Calculate)** — gross salaries (per month or per year), working hours, care type
@@ -38,6 +41,30 @@ vanilla JavaScript. Everything runs locally in the browser — no data ever leav
   heffingskorting, arbeidskorting). Pension premiums, IACK, holiday allowance and other employer
   deductions are not modelled — do not treat the numbers as exact payslip values.
 
+## Why a single HTML file
+
+This is a deliberate design decision, not an accident:
+
+- **Privacy by construction.** The calculator handles salaries and childcare costs, both at home
+  and via the website. Shipping the app — not the data — is the only role of the hosting server:
+  the browser downloads the file once, and every calculation, saved scenario and setting stays on
+  the user's machine. No requests, no analytics, no backend to trust.
+- **Runs anywhere.** No build step, no CDN, no framework runtime: the file works opened directly
+  via `file://`, from a USB stick, or on GitHub Pages. "Double-click the file" is the whole
+  deployment story, so the same artifact serves the local copy and the hosted one.
+- **Cheap to maintain and audit.** Everything an interested parent needs to check the math —
+  markup, styles, logic, and the 2026 constants — is in one readable file with no dependencies to
+  update and no supply chain to trust. A non-developer can open it, read the percentage table and
+  verify the rules against the Belastingdienst.
+- **Low-friction annual updates.** Each January only a handful of constants change (max hourly
+  rates, percentage table, tax credits). Updating one file with no tooling keeps the yearly
+  refresh a five-minute edit instead of a release cycle.
+
+The trade-offs are accepted knowingly: no component framework, no tests, and everything in one
+namespace — fine at this code size. The conventions that keep `index.html` maintainable are
+documented in `AGENTS.md`; the rule there is simply: *"Keep the page self-contained. Do not add
+CDNs, build tooling or external assets."*
+
 ## Run it
 
 Open `index.html` directly in a browser, or serve the folder:
@@ -50,6 +77,7 @@ python3 -m http.server
 ## Project layout
 
 - `index.html` — the entire app (HTML + inline CSS + vanilla JS).
+- `docs/screenshot.png` — the screenshot shown above.
 - `AGENTS.md` — domain rules, implementation notes and the annual update checklist.
 - `CHANGELOG.md` — dated milestone history of user-visible changes.
 
