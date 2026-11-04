@@ -1,4 +1,5 @@
 .DS_Store
+.claude/
 
 # leftover from a failed scp/rsync (older copies of index.html and AGENTS.md)
 ocimen@46.225.109.250/
