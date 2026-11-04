@@ -11,6 +11,12 @@ net salaries, and a comparison of working-hour alternatives (including a papadag
 - UI copy is Dutch; code and comments are a mix of English/Dutch. Keep new UI text Dutch.
 - Open `index.html` directly or run `python3 -m http.server` from this folder.
 
+## Changelog
+
+`CHANGELOG.md` is the shared history across tools and models. Add an entry under `[Unreleased]` for
+every user-visible change: what changed, why, how it was verified, and the tool/model when relevant.
+Add the commit hash once the work lands. Keep the newest entry at the top.
+
 ## Domain rules (2026)
 
 These are deliberate and verified against official sources; do not "simplify" them away.
@@ -61,17 +67,19 @@ State and money flow:
   resulting hours are 0. Days are clamped to 0–4, percentage to 0–100. The papadag never alters
   the main result or the net overview; it is a what-if only.
 - Calendar (`calState`, `calRender`, `calCycle`, `calCounts`, `calApply/calClear`): a month grid
-  showing only weekdays (Mon–Fri) with ‹ › navigation, defaulting to the current month. Clicking a
-  weekday cycles none → daycare → papadag → home (`.daycare` / `.papa` / `.home` styles). Day marks
+  showing only weekdays (Mon–Fri) with ‹ › navigation, opening on the month of the weekly-pattern
+  start date (`#pattern-start`) and falling back to the current month. Changing that date,
+  "Fill year" and loading a scenario re-sync the visible month (`calSyncToPatternStart`); manual
+  ‹ › navigation is not overridden. Clicking a weekday cycles none → daycare → papadag → home
+  (`.daycare` / `.papa` / `.home` styles). Day marks
   are stored per ISO date in `calState` — `'YYYY-MM-DD'` → `'daycare' | 'papa' | 'home'`. "Apply"
   (`#cal-apply`) counts the marked daycare days in the visible month, multiplies by `#cal-hours`
-  (default 8) and writes that into `#hours`; the counted papadag days are written into
-  `#papa-days`. It then calls `calculate()`, so the calendar drives the numbers. "Clear month"
+  (default 8) and writes that into `#hours`; the counted papadag days select the matching day button
+  (clamped to 0–4). It then calls `calculate()`, so the calendar drives the numbers. "Clear month"
   (`#cal-clear`) deletes the marks for the visible month. `calRender()` re-renders the grid and is
   called from `applyLanguage()` so the month label and weekday header follow the language. The grid
-  loop starts at the Monday of the week containing the 1st and keeps rendering until the pointer
-  passes the end of the month (do not break on a fully-blank *leading* week, e.g. months starting
-  on a Sunday).
+  is built from the month's workdays with blank cells only before the first weekday, so there is
+  never a fully blank week row (e.g. a month starting on a Sunday).
 - `parseNum` accepts both Dutch and English input: comma decimals, `.`/`,` thousands separators,
   `€` and spaces. A lone comma is a decimal, unless the value looks like English grouping
   (`42,000` → 42000) while the page is in English.
@@ -96,9 +104,20 @@ Language (NL/EN):
 
 UI conventions:
 
+- Three tabs (`calculate`, `planning`, `overview`) live in `.tabs`; `setTab()` owns the active
+  panel, `aria-selected`/`tabindex` and `localStorage['kot-tab']`. A valid `#planning` /
+  `#overview` hash only wins when nothing is stored (replaceState throws on `file://`).
+  Switching tabs scrolls back to the tab bar when it is off-screen.
+- `.result-bar` is the sticky summary on every tab and is written from `calculate()`.
+  `#rb-warn` shows the number of warnings and jumps to the calculation;
+  `syncStickTop()` keeps the sticky result card (`--stick-top`) below the bar.
+- Tabs: **Rekenen** (inputs + result card), **Planning** (calendar + leave/pattern/scenarios in a
+  sidebar, one column below 980px), **Overzicht** (net overview + what-if scenarios, collapsed
+  methodology in `<details>`).
 - CSS variables in `:root`; cards use `.card`, results use `.result-card`.
-- Responsive: `.app` becomes one column at 860px. The tables (`data-label` attributes) reflow into
-  stacked per-row lists at 820px — keep `data-label` in sync when adding columns.
+- Responsive: `.app` and `.plan-grid` become one column at 860px / 980px. The tables
+  (`data-label` attributes) reflow into stacked per-row lists at 820px — keep `data-label` in sync
+  when adding columns.
 - Results are sticky on desktop; warnings appear in `#warnings`, the working-hours note in
   `#work-note`.
 - Keep the page self-contained. Do not add CDNs, build tooling or external assets.
