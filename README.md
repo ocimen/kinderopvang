@@ -1,7 +1,7 @@
-# Kinderopvangtoeslag Calculator 2026
+# Kinderopvangtoeslag Calculator 2027
 
 A transparent, privacy-friendly calculator for the **Dutch kinderopvangtoeslag** (childcare
-allowance) for 2026 — built as a single self-contained HTML page. Parents enter both gross
+allowance) for 2027 — built as a single self-contained HTML page. Parents enter both gross
 salaries, working hours, childcare hours and the hourly rate; the page shows the monthly
 allowance, own contribution, estimated net salaries, and a comparison of working-hour
 alternatives (including a **papadag** what-if).
@@ -28,17 +28,19 @@ sticky result bar showing allowance, own contribution and net result.](docs/scre
 - **NL/EN language switch**, persisted, with locale-aware number, currency and percentage
   formatting (41.234 ↔ 41,234 style inputs both work).
 
-## 2026 rules applied
+## 2027 rules applied
 
 - Allowance = `min(hours, 230) × min(rate, maxRate) × percentage`.
 - Maximum **230 reimbursed hours per child per month**.
-- Maximum hourly rates: dagopvang € 11,23 · BSO € 9,98 · gastouder € 8,49.
-- First-child percentage table by joint annual income: 96% down to 36,5%.
+- Maximum hourly rates (2027): dagopvang € 11,60 · BSO € 10,31 · gastouder € 8,77.
+- First-child percentage table by joint annual income: 96% down to **39,1%** (definitive 2027 table,
+  Staatsblad 2026, 391).
 - **No working-hours cap** on reimbursed hours — the pre-2023 "140% rule" no longer exists.
   Working hours matter only for the *arbeidseis* (both parents must work/study).
 - Own contribution = total cost − allowance.
 - Net salaries are a **simplified 2026 payroll-tax estimate** (Box 1 rates, algemene
-  heffingskorting, arbeidskorting). Pension premiums, IACK, holiday allowance and other employer
+  heffingskorting, arbeidskorting). The definitive 2027 tax amounts are not used yet, so net salary
+  can differ from a 2027 payslip. Pension premiums, IACK, holiday allowance and other employer
   deductions are not modelled — do not treat the numbers as exact payslip values.
 
 ## Why a single HTML file
@@ -53,7 +55,7 @@ This is a deliberate design decision, not an accident:
   via `file://`, from a USB stick, or on GitHub Pages. "Double-click the file" is the whole
   deployment story, so the same artifact serves the local copy and the hosted one.
 - **Cheap to maintain and audit.** Everything an interested parent needs to check the math —
-  markup, styles, logic, and the 2026 constants — is in one readable file with no dependencies to
+  markup, styles, logic, and the 2027 constants — is in one readable file with no dependencies to
   update and no supply chain to trust. A non-developer can open it, read the percentage table and
   verify the rules against the Belastingdienst.
 - **Low-friction annual updates.** Each January only a handful of constants change (max hourly
@@ -101,7 +103,7 @@ and the expected numbers.
 ## Updating for a new year
 
 The allowance rules and tax constants change annually: refresh `MAX_RATE`, `BRACKETS`, the tax
-constants, and the "2026" strings. Re-check the official values at
+constants, and the year in the title, eyebrow and disclaimers. Re-check the official values at
 [belastingdienst.nl](https://www.belastingdienst.nl) / [rijksoverheid.nl](https://www.rijksoverheid.nl)
 — see the checklist in `AGENTS.md`.
 

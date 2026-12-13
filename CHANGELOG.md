@@ -43,6 +43,12 @@ would have understated the allowance for every income group.
 - The "lowest percentage" warning compared `pct <= 0.365`; it now compares against the last
   `BRACKETS` entry, so it cannot go stale when the table changes.
 
+### Docs
+
+- `README.md` (added on the remote in parallel) now describes 2027: title, maximum hourly rates,
+  the 96% → 39,1% table and the "2027 constants". `docs/screenshot.png` was re-rendered so the
+  README does not show last year's € 968,85.
+
 ### Known gaps
 
 - The net-salary estimate still uses the 2026 payroll-tax constants (`incomeTax`, `generalCredit`,
