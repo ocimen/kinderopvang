@@ -20,6 +20,44 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 Keep entries short enough to scan. Link to `AGENTS.md` for domain rules and implementation details
 instead of repeating them here.
 
+## [Unreleased] · 2027 toeslag rates
+
+**Why:** the definitive 2027 toeslag table (Staatsblad 2026, 391) and the definitive 2027 maximum
+hourly rates were published, and the app still calculated with 2026 amounts. From 1 January 2027 it
+would have understated the allowance for every income group.
+
+### Changed
+
+- `MAX_RATE` to the 2027 maximum hourly rates: dagopvang € 11,60, BSO € 10,31, gastouder € 8,77
+  (were € 11,23 / € 9,98 / € 8,49). The static `#max-rate-hint` fallback moved with it.
+- `BRACKETS` to the 69-row 2027 table from bijlage I of the Staatsblad: the 96% band now runs to
+  € 71.903 and the lowest percentage is 39,1% (was 36,5%). This is the main driver of the higher
+  allowances; the 230-hour cap and the post-2023 decoupling from working hours are unchanged.
+- Title, eyebrow and disclaimers now say 2027 in both languages, and the lowest-percentage warning
+  text says 39,1%.
+
+### Fixed
+
+- The "lowest percentage" warning compared `pct <= 0.365`; it now compares against the last
+  `BRACKETS` entry, so it cannot go stale when the table changes.
+
+### Known gaps
+
+- The net-salary estimate still uses the 2026 payroll-tax constants (`incomeTax`, `generalCredit`,
+  `labourCredit`): the definitive 2027 box-1 rates and heffingskortingen could not be verified from an
+  official source during this update. `netNote` and the footer say this in both languages. Replace
+  them when the 2027 amounts are published.
+
+### Verified
+
+- `node --check` on the extracted inline script.
+- Headless Chrome dump of the rendered page with the documented defaults (per jaar, € 42.000 /
+  € 30.000, 40/40 h, 95,33 h, € 12,91): toeslag € 1.057,17, eigen bijdrage € 173,54, net salary
+  € 5.219,01, netto over € 5.045,47, percentage 95,6%, counted rate € 11,60, rate warning shown.
+  Matches the independent hand calculation (`95,33 × 11,60 × 0,956`).
+- Dutch and English renders at 500px width; English DOM shows `€1,057.17` / `95.6%` and the 2027
+  strings.
+
 ## 2026-11-04 · Tabbed redesign and leave planning
 
 `2a4fb13` · **Tool:** not recorded for the app changes; DeepSeek V4.1 Flash Free (OpenCode) for this

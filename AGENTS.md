@@ -2,7 +2,7 @@
 
 ## Project
 
-Single-page **kinderopvangtoeslag calculator for 2026**. Parents enter gross salaries, working
+Single-page **kinderopvangtoeslag calculator for 2027**. Parents enter gross salaries, working
 hours, childcare hours and an hourly rate; the page shows the monthly allowance, own contribution,
 net salaries, and a comparison of working-hour alternatives (including a papadag scenario).
 
@@ -17,15 +17,20 @@ net salaries, and a comparison of working-hour alternatives (including a papadag
 every user-visible change: what changed, why, how it was verified, and the tool/model when relevant.
 Add the commit hash once the work lands. Keep the newest entry at the top.
 
-## Domain rules (2026)
+## Domain rules (2027)
 
 These are deliberate and verified against official sources; do not "simplify" them away.
 
 - **Allowance** = `min(hours, 230) × min(rate, maxRate) × percentage`.
 - Max reimbursed hours: **230 per child per month** (`MAX_HOURS_PER_MONTH`).
-- Max hourly rates (`MAX_RATE`): dagopvang **€ 11,23**, BSO **€ 9,98**, gastouder **€ 8,49**.
-- Percentage table (`BRACKETS`): joint annual income → first-child percentage, 96% down to 36,5%.
-  The array is `[upperBound, percentage]`; the last bound is `Infinity`.
+- Max hourly rates (`MAX_RATE`, 2027): dagopvang **€ 11,60**, BSO **€ 10,31**, gastouder **€ 8,77**.
+  Source: definitieve maximum uurprijzen 2027 (3,32% indexatie).
+- Percentage table (`BRACKETS`): joint annual income → first-child percentage, 96% down to **39,1%**.
+  The array is `[upperBound, percentage]`; the last bound is `Infinity`. Source: Staatsblad 2026, 391
+  (`Besluit kinderopvangtoeslag`, bijlage I, in force 1 January 2027). The 96% band now runs to
+  € 71.903 and the table has 69 rows, so do not rebuild it from the old 2026 shape.
+- The "lowest percentage" warning compares against `BRACKETS[BRACKETS.length - 1][1]`, not a
+  hardcoded 36,5%/39,1%, so it survives the next table revision.
 - **The 140%-rule no longer exists.** Since 1 January 2023 working hours do not cap the number of
   reimbursed hours (Belastingdienst: "Het maakt niet uit hoeveel uur u per maand werkt"). The only
   hourly caps are the contract hours and the 230-hour limit. Working hours still matter for the
@@ -34,7 +39,11 @@ These are deliberate and verified against official sources; do not "simplify" th
 
 ## Net salary estimate
 
-`incomeTax`, `generalCredit`, `labourCredit`, `netFromGross` implement a simplified 2026 payroll tax:
+`incomeTax`, `generalCredit`, `labourCredit`, `netFromGross` implement a simplified **2026** payroll
+tax. The 2026 constants are still in place while the app shows 2027 toeslag figures: the definitive
+2027 heffingskortingen/box-1 rates were not available in a verifiable official source when the 2027
+toeslag table landed, and the UI says so explicitly (`netNote`, footer). Replace them together with
+the year switch once the 2027 amounts are published, and update those two strings in both languages.
 
 - Box 1: 35,75% up to € 38.883 · 37,56% up to € 78.426 · 49,50% above.
 - Algemene heffingskorting: max € 3.115, phased out from € 29.736 at 6,398%.
@@ -138,9 +147,10 @@ There is no test suite. Verify with:
 2. Spot-check math by hand or by running the script in a Node `vm` with a stubbed `document`
    (`getElementById` returning `{ value, textContent, innerHTML, style, addEventListener,
    querySelectorAll, classList }`). Defaults: **per jaar** selected, € 42.000/€ 30.000 (=
-   € 3.500/€ 2.500 p/m), 40/40 hours, 95,33 h, € 12,91 — expected toeslag € 968,85, own
-   contribution € 261,86, net salary € 5.219,01, net over € 4.957,15. The default rate is above the
-   dagopvang maximum, so the rate warning is expected on load.
+   € 3.500/€ 2.500 p/m), 40/40 hours, 95,33 h, € 12,91 — expected toeslag € 1.057,17, own
+   contribution € 173,54, net salary € 5.219,01, net over € 5.045,47 (2027 toeslag: 95,6% of
+   95,33 × € 11,60). The default rate is above the dagopvang maximum (€ 11,60), so the rate warning
+   is expected on load.
 3. Render with headless Chrome (minimum window width on macOS is 500px):
    ```bash
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
@@ -157,9 +167,11 @@ There is no test suite. Verify with:
 ## Updating for a new year
 
 Replace all of: `MAX_RATE`, `BRACKETS`, the tax constants in `incomeTax` / `generalCredit` /
-`labourCredit`, the "2026" strings in the title, eyebrow, and disclaimers. Re-check the maximum
+`labourCredit`, the year in the title, eyebrow, and disclaimers (`docTitle`, `eyebrow`, `netNote`,
+`footer` in both `I18N.nl` and `I18N.en`, plus the static markup copies). Re-check the maximum
 hourly rates and the toeslag table at belastingdienst.nl / rijksoverheid.nl — they change annually.
-Do not reintroduce the pre-2023 hours coupling.
+Do not reintroduce the pre-2023 hours coupling. The 2027 table comes from Staatsblad 2026, 391; the
+border rows shift every year, so copy all rows instead of assuming the 2026 layout.
 
 ## Known caveats
 

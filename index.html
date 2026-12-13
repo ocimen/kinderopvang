@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinderopvangtoeslag calculator 2026</title>
+<title>Kinderopvangtoeslag calculator 2027</title>
 <style>
   :root {
     --bg: #f3f5fa;
@@ -1156,7 +1156,7 @@
   <div class="wrap">
     <header>
       <div class="header-top">
-        <div class="eyebrow" data-i18n="eyebrow">Rekenhulp · 2026</div>
+        <div class="eyebrow" data-i18n="eyebrow">Rekenhulp · 2027</div>
         <div class="lang-switch" id="lang-switch" role="group" aria-label="Taal / Language">
           <button type="button" data-lang="nl" class="active">NL</button>
           <button type="button" data-lang="en">EN</button>
@@ -1266,7 +1266,7 @@
           <div class="group">
             <div class="group-head">
               <h3 data-i18n="groupCare">Opvang</h3>
-              <span class="hint" id="max-rate-hint">max. € 11,23 per uur</span>
+              <span class="hint" id="max-rate-hint">max. € 11,60 per uur</span>
             </div>
 
             <div class="field">
@@ -1536,9 +1536,10 @@
           <details class="sub-details">
             <summary data-i18n="netDetails">Hoe is dit berekend?</summary>
             <p class="net-note" data-i18n="netNote">
-              Netto salaris is een schatting op basis van de loonheffing en de algemene en arbeidskorting van 2026,
-              gerekend met 12 maandsalarissen en exclusief vakantiegeld, pensioenpremie, IACK en overige inhoudingen
-              van je werkgever. De toeslag is al verwerkt in de netto te betalen opvang.
+              Netto salaris is een schatting op basis van de loonheffing en de algemene en arbeidskorting van 2026;
+              de bedragen voor 2027 zijn nog niet verwerkt. De toeslagpercentages en maximum uurtarieven zijn die van
+              2027. Gerekend met 12 maandsalarissen en exclusief vakantiegeld, pensioenpremie, IACK en overige
+              inhoudingen van je werkgever. De toeslag is al verwerkt in de netto te betalen opvang.
               Netto over = totaal netto salaris − netto te betalen opvang.
             </p>
           </details>
@@ -1625,47 +1626,53 @@
     </section>
 
     <footer data-i18n-html="footer">
-      <strong>Let op:</strong> dit is een indicatie op basis van de regels en bedragen voor 2026, voor één kind
-      (het eerste kind). Sinds 2023 bepalen de werkuren niet meer de hoogte van de toeslag; het aantal
-      gewerkte maanden telt wel mee (max. 230 uur per gewerkte maand). Er is geen rekening gehouden met
-      co-ouderschap of andere toeslagen. We rekenen met 12 × het bruto maandsalaris; vakantiegeld en een
-      dertiende maand tellen in werkelijkheid mee in het toetsingsinkomen en kunnen het bedrag beïnvloeden.
-      Aan deze berekening kun je geen rechten ontlenen.
+      <strong>Let op:</strong> dit is een indicatie op basis van de regels en bedragen voor 2027, voor één kind
+      (het eerste kind). De toeslagtabel en de maximum uurtarieven zijn de definitieve bedragen per 1 januari 2027;
+      het netto salaris is een schatting met de loonheffingsbedragen van 2026. Sinds 2023 bepalen de werkuren niet
+      meer de hoogte van de toeslag; het aantal gewerkte maanden telt wel mee (max. 230 uur per gewerkte maand).
+      Er is geen rekening gehouden met co-ouderschap of andere toeslagen. We rekenen met 12 × het bruto
+      maandsalaris; vakantiegeld en een dertiende maand tellen in werkelijkheid mee in het toetsingsinkomen en
+      kunnen het bedrag beïnvloeden. Aan deze berekening kun je geen rechten ontlenen.
     </footer>
   </div>
 
 <script>
 
-  // ---------------- 2026 parameters ----------------
+  // ---------------- 2027 parameters ----------------
+  // Bron: Besluit van 11 november 2026 (Staatsblad 2026, 391) en de definitieve
+  // maximum uurprijzen 2027 (kinderopvang-wijzer, 3,32% indexatie).
   const MAX_HOURS_PER_MONTH = 230;
 
   const MAX_RATE = {
-    dagopvang: 11.23,
-    bso: 9.98,
-    gastouder: 8.49
+    dagopvang: 11.60,
+    bso: 10.31,
+    gastouder: 8.77
   };
 
   // Bovengrens van de inkomensschijf (toetsingsinkomen per jaar) -> vergoedingspercentage
-  // eerste kind, kinderopvangtoeslagtabel 2026
+  // eerste kind, kinderopvangtoeslagtabel 2027 (Staatsblad 2026, 391, bijlage I)
   const BRACKETS = [
-    [24149, 0.960], [25756, 0.960], [27363, 0.960], [28973, 0.960], [30579, 0.960],
-    [32189, 0.960], [33795, 0.960], [35400, 0.960], [37129, 0.960], [38855, 0.960],
-    [40586, 0.960], [42313, 0.960], [44046, 0.960], [45776, 0.960], [47546, 0.960],
-    [49318, 0.960], [51092, 0.960], [52864, 0.960], [54641, 0.960], [56412, 0.960],
-    [58184, 0.955], [59957, 0.948], [61895, 0.939], [65695, 0.924], [69492, 0.916],
-    [73292, 0.905], [77094, 0.882], [80891, 0.859], [84693, 0.837], [88491, 0.812],
-    [92291, 0.789], [96091, 0.767], [99889, 0.743], [103694, 0.721], [107492, 0.696],
-    [111290, 0.673], [115090, 0.651], [118963, 0.627], [122857, 0.606], [126747, 0.585],
-    [130638, 0.564], [134527, 0.542], [138420, 0.523], [142312, 0.504], [146205, 0.485],
-    [150092, 0.465], [153982, 0.445], [157877, 0.425], [161766, 0.405], [165657, 0.385],
-    [Infinity, 0.365]
+    [24987, 0.960], [26650, 0.960], [28312, 0.960], [29978, 0.960], [31640, 0.960],
+    [33306, 0.960], [34968, 0.960], [36628, 0.960], [38417, 0.960], [40203, 0.960],
+    [41994, 0.960], [43781, 0.960], [45574, 0.960], [47364, 0.960], [49196, 0.960],
+    [51029, 0.960], [52865, 0.960], [54698, 0.960], [56537, 0.960], [58369, 0.960],
+    [60203, 0.960], [62038, 0.960], [64043, 0.960], [67975, 0.960], [71903, 0.960],
+    [75835, 0.956], [79769, 0.933], [83698, 0.910], [87632, 0.888], [91562, 0.863],
+    [95493, 0.840], [99425, 0.818], [103355, 0.794], [107292, 0.772], [111222, 0.747],
+    [115152, 0.724], [119084, 0.702], [123091, 0.678], [127120, 0.657], [131145, 0.636],
+    [135171, 0.615], [139195, 0.593], [143223, 0.574], [147250, 0.555], [151278, 0.536],
+    [155300, 0.516], [159325, 0.496], [163355, 0.476], [167379, 0.456], [171405, 0.436],
+    [175430, 0.416], [179458, 0.396], [183489, 0.391], [187511, 0.391], [191537, 0.391],
+    [195560, 0.391], [199589, 0.391], [203618, 0.391], [207645, 0.391], [211670, 0.391],
+    [215691, 0.391], [219722, 0.391], [223746, 0.391], [227773, 0.391], [231800, 0.391],
+    [235824, 0.391], [239851, 0.391], [243876, 0.391], [Infinity, 0.391]
   ];
 
   // ---------------- taal / language ----------------
   const I18N = {
     nl: {
-      docTitle: 'Kinderopvangtoeslag calculator 2026',
-      eyebrow: 'Rekenhulp · 2026',
+      docTitle: 'Kinderopvangtoeslag calculator 2027',
+      eyebrow: 'Rekenhulp · 2027',
       h1: 'Kinderopvangtoeslag berekenen',
       lede: 'Vul de inkomens, werkuren, het aantal opvanguren en het uurtarief in. Je ziet direct wat je per maand aan kinderopvang betaalt, welk deel de overheid vergoedt en wat je netto overhoudt.',
       tabsAria: 'Hoofdsecties',
@@ -1718,7 +1725,7 @@
       netSalary: 'Netto salaris',
       netPay: 'Netto te betalen opvang',
       netOver: 'Netto over',
-      netNote: 'Netto salaris is een schatting op basis van de loonheffing en de algemene en arbeidskorting van 2026, gerekend met 12 maandsalarissen en exclusief vakantiegeld, pensioenpremie, IACK en overige inhoudingen van je werkgever. De toeslag is al verwerkt in de netto te betalen opvang. Netto over = totaal netto salaris − netto te betalen opvang.',
+      netNote: 'Netto salaris is een schatting op basis van de loonheffing en de algemene en arbeidskorting van 2026; de bedragen voor 2027 zijn nog niet verwerkt. De toeslagpercentages en maximum uurtarieven zijn die van 2027. Gerekend met 12 maandsalarissen en exclusief vakantiegeld, pensioenpremie, IACK en overige inhoudingen van je werkgever. De toeslag is al verwerkt in de netto te betalen opvang. Netto over = totaal netto salaris − netto te betalen opvang.',
       scenariosTitle: 'Wat als je minder gaat werken?',
       scenariosIntro: 'Vergelijk je huidige situatie met minder werkuren. Bij de alternatieven rekenen we het salaris naar rato om; bij de papadag gebruiken we het doorbetaalde percentage. De opvanguren en het uurtarief blijven in elke situatie gelijk.',
       papadagTitle: 'Papadag',
@@ -1730,7 +1737,7 @@
       situationCol: 'Situatie',
       costsCol: 'Opvangkosten',
       scenarioNote: 'Netto salaris is het netto-inkomen van jullie samen. Netto over = netto salaris − netto te betalen opvang. De berekening gaat uit van dezelfde opvanguren en hetzelfde tarief in elke situatie.',
-      footer: '<strong>Let op:</strong> dit is een indicatie op basis van de regels en bedragen voor 2026, voor één kind (het eerste kind). Sinds 2023 bepalen de werkuren niet meer de hoogte van de toeslag; het aantal gewerkte maanden telt wel mee (max. 230 uur per gewerkte maand). Er is geen rekening gehouden met co-ouderschap of andere toeslagen. We rekenen met 12 × het bruto maandsalaris; vakantiegeld en een dertiende maand tellen in werkelijkheid mee in het toetsingsinkomen en kunnen het bedrag beïnvloeden. Aan deze berekening kun je geen rechten ontlenen.',
+      footer: '<strong>Let op:</strong> dit is een indicatie op basis van de regels en bedragen voor 2027, voor één kind (het eerste kind). De toeslagtabel en de maximum uurtarieven zijn de definitieve bedragen per 1 januari 2027; het netto salaris is een schatting met de loonheffingsbedragen van 2026. Sinds 2023 bepalen de werkuren niet meer de hoogte van de toeslag; het aantal gewerkte maanden telt wel mee (max. 230 uur per gewerkte maand). Er is geen rekening gehouden met co-ouderschap of andere toeslagen. We rekenen met 12 × het bruto maandsalaris; vakantiegeld en een dertiende maand tellen in werkelijkheid mee in het toetsingsinkomen en kunnen het bedrag beïnvloeden. Aan deze berekening kun je geen rechten ontlenen.',
       current: 'huidig',
       emptyResult: 'Vul je gegevens in',
       perYearShort: 'per jaar',
@@ -1741,7 +1748,7 @@
       maxRateHint: 'max. {rate} per uur',
       warnHours: 'Je hebt {n} uur ingevuld. De toeslag wordt berekend over maximaal {max} uur per kind per maand; de kosten daarboven betaal je volledig zelf.',
       warnRate: 'Je uurtarief ({rate}) ligt boven het maximum van {max} voor deze opvangsoort. Over het deel daarboven krijg je geen toeslag.',
-      warnLowest: 'Bij dit inkomen geldt het laagste vergoedingspercentage van 36,5%.',
+      warnLowest: 'Bij dit inkomen geldt het laagste vergoedingspercentage van 39,1%.',
       workNoteWarn: '<strong>Let op:</strong> bij 0 werkuren is niet voldaan aan de arbeidseis. Dan bestaat er in principe geen recht op kinderopvangtoeslag, tenzij er sprake is van een studie of traject naar werk.',
       workNote: 'De werkuren bepalen sinds 2023 niet meer de hoogte van de toeslag, maar elke ouder moet wel werken of studeren. Pas je de uren aan, dan schaalt het ingevulde salaris mee.',
       warnCountOne: '{n} aandachtspunt · bekijk de berekening',
@@ -1814,8 +1821,8 @@
       scenarioResults: 'Toeslag: {toeslag} · Eigen bijdrage: {ownCost} · Netto over: {netOver}'
     },
     en: {
-      docTitle: 'Childcare allowance calculator 2026',
-      eyebrow: 'Calculator · 2026',
+      docTitle: 'Childcare allowance calculator 2027',
+      eyebrow: 'Calculator · 2027',
       h1: 'Calculate your childcare allowance',
       lede: 'Enter the incomes, working hours, childcare hours and hourly rate. You immediately see what you pay for childcare each month, how much the government reimburses and what you have left.',
       tabsAria: 'Sections',
@@ -1868,7 +1875,7 @@
       netSalary: 'Net salary',
       netPay: 'Net childcare costs',
       netOver: 'Left over',
-      netNote: 'Net salary is an estimate based on the 2026 payroll tax, general tax credit and employment tax credit, calculated on 12 monthly salaries and excluding holiday allowance, pension contributions, IACK and other employer deductions. The allowance is already included in the net childcare costs. Left over = total net salary − net childcare costs.',
+      netNote: 'Net salary is an estimate based on the 2026 payroll tax, general tax credit and employment tax credit; the 2027 amounts are not used yet. The allowance percentages and maximum hourly rates are the 2027 ones. Calculated on 12 monthly salaries and excluding holiday allowance, pension contributions, IACK and other employer deductions. The allowance is already included in the net childcare costs. Left over = total net salary − net childcare costs.',
       scenariosTitle: 'What if you work fewer hours?',
       scenariosIntro: 'Compare your current situation with fewer working hours. For the alternatives the salary is scaled proportionally; for the papadag we use the paid percentage. Childcare hours and the hourly rate stay the same in every situation.',
       papadagTitle: 'Papadag',
@@ -1880,7 +1887,7 @@
       situationCol: 'Situation',
       costsCol: 'Childcare costs',
       scenarioNote: 'Net salary is the combined net income. Left over = net salary − net childcare costs. The calculation assumes the same childcare hours and rate in every situation.',
-      footer: '<strong>Note:</strong> this is an indication based on the rules and amounts for 2026, for one child (the first child). Since 2023 working hours no longer determine the amount of the allowance; the number of months worked does count (max. 230 hours per month worked). Co-parenting and other allowances are not taken into account. We calculate with 12 × the gross monthly salary; holiday allowance and a 13th month do count towards the assessable income in reality and can change the amount. No rights can be derived from this calculation.',
+      footer: '<strong>Note:</strong> this is an indication based on the rules and amounts for 2027, for one child (the first child). The allowance table and maximum hourly rates are the definitive amounts from 1 January 2027; the net salary is an estimate using the 2026 payroll tax amounts. Since 2023 working hours no longer determine the amount of the allowance; the number of months worked does count (max. 230 hours per month worked). Co-parenting and other allowances are not taken into account. We calculate with 12 × the gross monthly salary; holiday allowance and a 13th month do count towards the assessable income in reality and can change the amount. No rights can be derived from this calculation.',
       current: 'current',
       emptyResult: 'Enter your details',
       perYearShort: 'per year',
@@ -1891,7 +1898,7 @@
       maxRateHint: 'max. {rate} per hour',
       warnHours: 'You entered {n} hours. The allowance is calculated on a maximum of {max} hours per child per month; the costs above that are fully yours.',
       warnRate: 'Your hourly rate ({rate}) is above the maximum of {max} for this type of childcare. You receive no allowance for the part above it.',
-      warnLowest: 'At this income the lowest reimbursement percentage of 36.5% applies.',
+      warnLowest: 'At this income the lowest reimbursement percentage of 39.1% applies.',
       workNoteWarn: '<strong>Note:</strong> with 0 working hours the working requirement (arbeidseis) is not met. In principle there is then no entitlement to childcare allowance, unless you are studying or in a work programme.',
       workNote: 'Since 2023 working hours no longer determine the amount of the allowance, but each parent must work or study. If you change the hours, the salary you entered scales with them.',
       warnCountOne: '{n} thing to check · view the calculation',
@@ -2223,7 +2230,7 @@
     if (rate > maxRate) {
       warns.push(t('warnRate', { rate: euro.format(rate), max: euro.format(maxRate) }));
     }
-    if (hours > 0 && rate > 0 && pct <= 0.365) {
+    if (hours > 0 && rate > 0 && pct <= BRACKETS[BRACKETS.length - 1][1]) {
       warns.push(t('warnLowest'));
     }
     $('warnings').innerHTML = warns.map(w => '<div class="warn">' + w + '</div>').join('');
