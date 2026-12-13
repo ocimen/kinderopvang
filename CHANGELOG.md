@@ -22,6 +22,8 @@ instead of repeating them here.
 
 ## [Unreleased] · 2027 toeslag rates
 
+`72d12bd` · **Tool:** DeepSeek V4.1 Flash Free (OpenCode)
+
 **Why:** the definitive 2027 toeslag table (Staatsblad 2026, 391) and the definitive 2027 maximum
 hourly rates were published, and the app still calculated with 2026 amounts. From 1 January 2027 it
 would have understated the allowance for every income group.
